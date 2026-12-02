@@ -143,19 +143,21 @@ def encode_light(L, scale):
     return linear_to_srgb(np.clip(L / scale, 0, 1))
 
 
-def write_assets(name, base_srgb, L, a_s, a_t, base_q=93, light_q=92):
+def write_assets(name, base_srgb, L, a_s, a_t, base_q=93):
     APP.mkdir(parents=True, exist_ok=True)
     painted = (a_s + a_t) > 0.5
     scale = float(np.ceil(max(1.0, np.percentile(L[painted], 99.9) * 1.08) * 20) / 20)
     save_rgb(APP / f"base_{name}.jpg", base_srgb, quality=base_q)
-    save_rgb(APP / f"light_{name}.jpg", encode_light(L, scale), quality=light_q)
+    # lossless: JPEG blocks in the light map would add ~0.4 dE00 of chroma noise to every render
+    lm = (np.clip(encode_light(L, scale), 0, 1) * 255.0 + 0.5).astype(np.uint8)[:, :, ::-1]
+    cv2.imwrite(str(APP / f"light_{name}.png"), lm, [cv2.IMWRITE_PNG_COMPRESSION, 9])
     return scale
 
 
 def load_assets(name, scale):
     """Decode exactly what the browser will decode."""
     base = srgb_to_linear(load_rgb(APP / f"base_{name}.jpg"))
-    L = srgb_to_linear(load_rgb(APP / f"light_{name}.jpg")) * scale
+    L = srgb_to_linear(load_rgb(APP / f"light_{name}.png")) * scale
     m = cv2.imread(str(APP / "masks.png"), cv2.IMREAD_COLOR)[:, :, ::-1].astype(np.float32) / 255.0
     return base, L, m[..., 0], m[..., 1]
 

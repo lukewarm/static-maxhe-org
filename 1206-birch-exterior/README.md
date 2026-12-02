@@ -23,6 +23,7 @@ works offline (just open it). `renders/` holds the same calibrated renders as JP
 | Calibrated recolor | `02_render.py` | `../renders/*.jpg`, app assets in `out/app/` |
 | Build page | `03_build_app.py` (+ `app/index.template.html`) | `../index.html` |
 | Verify | `04_verify.py` | headless-Chrome checks + screenshots |
+| Color accuracy | `05_color_analysis.py` | chip vs rendered wall per light: `out/qa/chip_vs_wall.png`, `out/qa/deviation_map.png`, `out/color_analysis.json` |
 
 - **Masks**: hand-placed regions, a log-chromaticity color classifier with plant/clutter gates,
   color-line matting on every edge (alpha bounded by pixel brightness), guided-filter feathering.

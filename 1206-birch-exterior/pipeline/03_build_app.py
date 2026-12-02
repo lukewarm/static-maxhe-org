@@ -43,7 +43,7 @@ def main() -> None:
     for name, b in meta["bases"].items():
         bases[name] = {
             "base": data_url(APP / f"base_{name}.jpg"),
-            "light": data_url(APP / f"light_{name}.jpg"),
+            "light": data_url(APP / f"light_{name}.png"),
             "lightScale": b["lightScale"],
             "wallLight": b["wallLight"],
             "wallLightLit": b["wallLightLit"],
