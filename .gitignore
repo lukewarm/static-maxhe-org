@@ -5,3 +5,4 @@ __pycache__/
 1206-birch-exterior/pipeline/ai/
 # verify-script screenshots
 1206-birch-exterior/pipeline/out/qa/app_*.png
+_site/

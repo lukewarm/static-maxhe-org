@@ -12,7 +12,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import OUT, PIPE, ROOT  # noqa: E402
+import cv2  # noqa: E402
+
+from common import OUT, PIPE, RENDERS, ROOT  # noqa: E402
 
 APP = OUT / "app"
 
@@ -20,6 +22,18 @@ APP = OUT / "app"
 def data_url(path: Path) -> str:
     mime = "image/png" if path.suffix == ".png" else "image/jpeg"
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def write_preview() -> None:
+    """preview.jpg for the static.maxhe.org index card and link unfurls: before | after split."""
+    before = cv2.imread(str(RENDERS / "00-original.jpg"))
+    after = cv2.imread(str(RENDERS / "01-sw7036-accessible-beige.jpg"))
+    h, w = before.shape[:2]
+    split = after.copy()
+    split[:, : w // 2] = before[:, : w // 2]
+    cv2.line(split, (w // 2, 0), (w // 2, h), (255, 255, 255), 3, cv2.LINE_AA)
+    split = cv2.resize(split, (960, round(960 * h / w)), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(str(ROOT / "preview.jpg"), split, [cv2.IMWRITE_JPEG_QUALITY, 84, cv2.IMWRITE_JPEG_OPTIMIZE, 1])
 
 
 def main() -> None:
@@ -48,6 +62,7 @@ def main() -> None:
     assert html.count("__APP_DATA__") == 1
     out = ROOT / "index.html"
     out.write_text(html.replace("__APP_DATA__", blob))
+    write_preview()
     kb = out.stat().st_size / 1024
     print(f"wrote {out.relative_to(ROOT.parent)}  ({kb:,.0f} KB; bases: {', '.join(bases)})")
 
