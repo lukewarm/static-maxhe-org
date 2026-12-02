@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Gemini scratch (raw relit images, usage log) - never commit API material
+1206-birch-exterior/pipeline/ai/
+# verify-script screenshots
+1206-birch-exterior/pipeline/out/qa/app_*.png

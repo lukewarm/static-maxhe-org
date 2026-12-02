@@ -1,0 +1,29 @@
+{
+  "trim": { "id": "sw7005", "name": "Pure White", "code": "SW 7005", "hex": "#EDECE6", "lrv": 84 },
+  "bodies": [
+    { "id": "original", "name": "Original Exterior", "code": "Current", "hex": null, "lrv": null,
+      "undertone": "Olive-gold", "tier": "Baseline",
+      "notes": "Existing darker olive-gold stucco with cream trim, as photographed." },
+    { "id": "sw7036", "name": "Accessible Beige", "code": "SW 7036", "hex": "#D1C7B8", "lrv": 58,
+      "undertone": "Subtle gray-beige (greige)", "tier": "Top Pick",
+      "notes": "Best overall resale choice; stays neutral in bright afternoon sun." },
+    { "id": "sw9109", "name": "Natural Linen", "code": "SW 9109", "hex": "#DFD3C3", "lrv": 66,
+      "undertone": "Clean unbleached linen", "tier": "Top Pick",
+      "notes": "Best bright option; makes the house look larger under tree shade." },
+    { "id": "sw9110", "name": "Malabar", "code": "SW 9110", "hex": "#CFBEA9", "lrv": 53,
+      "undertone": "Warm sandy orange-yellow", "tier": "Good Alternative",
+      "notes": "Classic California sand tone; holds depth in direct sun." },
+    { "id": "sw7527", "name": "Nantucket Dune", "code": "SW 7527", "hex": "#D0BFAA", "lrv": 54,
+      "undertone": "Sandy beige with subtle green-gray", "tier": "Good Alternative",
+      "notes": "Nearly a twin to Malabar with a softer coastal undertone." },
+    { "id": "sw7569", "name": "Stucco", "code": "SW 7569", "hex": "#DCCFBA", "lrv": 63,
+      "undertone": "Strong yellow-beige", "tier": "Caution",
+      "notes": "Shifts golden/yellow in strong south/west California sun." },
+    { "id": "sw6106", "name": "Kilim Beige", "code": "SW 6106", "hex": "#D7C5AE", "lrv": 57,
+      "undertone": "Warm orange-beige", "tier": "Caution",
+      "notes": "Higher saturation can flash peachy-pink next to crisp white trim." },
+    { "id": "sw6107", "name": "Nomadic Desert", "code": "SW 6107", "hex": "#C7B198", "lrv": 46,
+      "undertone": "Deep earthy orange-tan", "tier": "Caution",
+      "notes": "Too dark/heavy; visually shrinks a single-story ranch." }
+  ]
+}

@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1206 Birch · Exterior Color Study</title>
+<meta name="description" content="Calibrated, interactive comparison of Sherwin-Williams exterior body colors on 1206 Birch.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v13H4z' fill='%23D1C7B8' stroke='%231d1c1a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 28v-8h6v8' fill='%23EDECE6' stroke='%231d1c1a' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f4f3ef; --surface: #ffffff; --surface-2: #faf9f6; --sunk: #eeece7;
+  --ink: #1d1c1a; --ink-2: #55534d; --ink-3: #85827a; --line: #e3e0d9; --line-2: #cfcbc2;
+  --focus: #2f6fd6;
+  /* Neutral ~L*50 surround for colour-critical viewing (ISO 3664 style) */
+  --stage: #777776; --stage-ink: #f3f3f1; --stage-ink-2: #e1e1de;
+  --top: #2e6e47; --top-bg: #e4f1e9; --alt: #44546c; --alt-bg: #e6ebf3;
+  --caution: #8a5200; --caution-bg: #f8ecd6; --base: #5c5a55; --base-bg: #ecebe6; --custom: #6a4aa8; --custom-bg: #eee8f8;
+  --radius: 14px; --shadow: 0 1px 2px rgba(20,18,14,.05), 0 6px 24px rgba(20,18,14,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #222220; --sunk: #191918;
+    --ink: #f1f0ec; --ink-2: #c4c2ba; --ink-3: #8f8c84; --line: #2f2e2b; --line-2: #3d3c38;
+    --focus: #6ea0ff;
+    --top: #8fd0a8; --top-bg: #1d3426; --alt: #aebcd4; --alt-bg: #232c3a;
+    --caution: #f0b866; --caution-bg: #3a2c14; --base: #c9c6be; --base-bg: #2a2926; --custom: #c2a8f0; --custom-bg: #2d2540;
+    --shadow: 0 1px 2px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+kbd { font: 600 10.5px/1 var(--mono); padding: 2px 5px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; background: var(--surface-2); color: var(--ink-2); }
+.wrap { max-width: 1340px; margin: 0 auto; padding: 0 clamp(12px, 2.4vw, 28px); }
+.eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.muted { color: var(--ink-3); }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+
+/* ---------- top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 18px; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand b { display: block; font-size: 15.5px; letter-spacing: -.01em; white-space: nowrap; }
+.brand span { display: block; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.tabs { display: flex; gap: 2px; padding: 3px; margin-left: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { appearance: none; border: 0; background: none; padding: 6px 14px; border-radius: 999px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 760px) {
+  .topbar .wrap { flex-wrap: wrap; gap: 8px 12px; }
+  .brand { flex: 1; }
+  .brand span { white-space: normal; }
+  .tabs { order: 3; width: 100%; margin-left: 0; }
+  .tab { flex: 1; padding: 6px 7px; font-size: 13px; }
+  .controls .eyebrow { display: none; }
+}
+.icon-btn { appearance: none; border: 1px solid var(--line); background: var(--surface); width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; cursor: pointer; color: var(--ink-2); flex: none; }
+.icon-btn:hover { color: var(--ink); border-color: var(--line-2); }
+
+/* ---------- control bar ---------- */
+.controls .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding-top: 14px; padding-bottom: 6px; }
+.ctl { display: flex; align-items: center; gap: 10px; }
+.seg { display: inline-flex; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; gap: 2px; flex-wrap: wrap; }
+.seg button { appearance: none; border: 0; background: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 13px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg svg { width: 15px; height: 15px; }
+select.input, input.input { appearance: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 30px 6px 12px; font-size: 13px; cursor: pointer; }
+select.input { background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%); background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+input.input { padding-right: 12px; cursor: text; }
+input[type="color"].swatch-input { appearance: none; width: 32px; height: 32px; border: 1px solid var(--line-2); border-radius: 999px; padding: 0; background: none; cursor: pointer; overflow: hidden; }
+input[type="color"].swatch-input::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"].swatch-input::-webkit-color-swatch { border: 0; border-radius: 999px; }
+.light-note { font-size: 12px; color: var(--ink-3); }
+
+/* ---------- generic ---------- */
+main { padding-bottom: 40px; }
+.view { padding-top: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 13.5px; cursor: pointer; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.btn:hover { border-color: var(--line-2); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.ghost { background: transparent; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn svg { width: 16px; height: 16px; }
+.tier { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 650; padding: 2px 9px 2px 7px; border-radius: 999px; white-space: nowrap; }
+.tier[data-tier="Top Pick"] { color: var(--top); background: var(--top-bg); }
+.tier[data-tier="Good Alternative"] { color: var(--alt); background: var(--alt-bg); }
+.tier[data-tier="Caution"] { color: var(--caution); background: var(--caution-bg); }
+.tier[data-tier="Baseline"] { color: var(--base); background: var(--base-bg); }
+.tier[data-tier="Custom"] { color: var(--custom); background: var(--custom-bg); }
+.star { appearance: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; height: 30px; padding: 0 12px 0 10px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12.5px; color: var(--ink-2); }
+.star .glyph { font-size: 15px; line-height: 1; color: var(--ink-3); }
+.star[aria-pressed="true"] { border-color: #c99a1b; color: var(--ink); }
+.star[aria-pressed="true"] .glyph { color: #d4a017; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; background: var(--stage); border-radius: var(--radius); padding: clamp(8px, 1.6vw, 18px); }
+.stage canvas.photo { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: 6px; background: #6d6d6c; }
+.stage.squint canvas.photo { filter: blur(3.2px); }
+.stage-cap { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: var(--stage-ink); padding: 10px 4px 0; font-size: 13px; }
+.stage-cap b { font-weight: 650; }
+.stage-cap .muted { color: var(--stage-ink-2); }
+.hold-flag { position: absolute; top: calc(clamp(8px, 1.6vw, 18px) + 10px); left: calc(clamp(8px, 1.6vw, 18px) + 10px); background: rgba(20,20,20,.72); color: #fff; font-size: 12px; font-weight: 650; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.loupe { position: absolute; width: 220px; height: 220px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 24px rgba(0,0,0,.45); pointer-events: none; z-index: 5; }
+.stage-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.stage-tools .spacer { flex: 1; }
+.hold { touch-action: none; }
+.hold.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.hint { font-size: 12px; color: var(--ink-3); }
+@media (hover: none) { .kbd-only, .hold kbd { display: none; } }
+
+/* ---------- visualize ---------- */
+.viz { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "main detail" "fan fan"; gap: 18px; align-items: start; }
+.viz-main { grid-area: main; min-width: 0; } .detail { grid-area: detail; } .fan { grid-area: fan; min-width: 0; }
+@media (max-width: 1040px) { .viz { grid-template-columns: 1fr; grid-template-areas: "main" "fan" "detail"; } .detail { position: static; } }
+.detail { padding: 18px 18px 16px; position: sticky; top: 76px; }
+.detail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.detail h2 { margin: 12px 0 0; font-size: 24px; line-height: 1.15; letter-spacing: -.015em; }
+.detail .sub { color: var(--ink-3); font-size: 13px; margin-top: 2px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 14px; }
+.pair figure { margin: 0; }
+.pair .sw { height: 74px; border-radius: 10px; border: 1px solid rgba(0,0,0,.08); }
+.pair figcaption { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; line-height: 1.3; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 14px; }
+.metrics > div { background: var(--surface); padding: 9px 11px; }
+.metrics dt { font-size: 11px; color: var(--ink-3); }
+.metrics dd { margin: 1px 0 0; font-size: 15px; font-weight: 650; }
+.metrics dd small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+.kv { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); }
+.kv b { color: var(--ink); font-weight: 650; }
+.verdict { margin: 0 0 14px; font-size: 13.5px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
+.notes-label { display: block; font-size: 12px; font-weight: 650; color: var(--ink-2); margin-bottom: 5px; }
+textarea { width: 100%; resize: vertical; min-height: 64px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface-2); font-size: 13.5px; }
+
+/* ---------- fan deck ---------- */
+.fan { padding: 16px 18px 18px; }
+.fan-groups { display: flex; gap: 22px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.fan-group { flex: none; }
+.fan-group .eyebrow { margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.chips { display: flex; gap: 8px; }
+.chip { appearance: none; width: 104px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); text-align: left; cursor: pointer; position: relative; }
+.chip .sw { height: 54px; background: var(--c); border-bottom: 1px solid rgba(0,0,0,.06); }
+.chip .meta { display: block; padding: 6px 8px 7px; }
+.chip .nm { display: block; font-size: 12px; font-weight: 650; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip .cd { display: block; font-size: 11px; color: var(--ink-3); }
+.chip .st { position: absolute; top: 4px; right: 6px; font-size: 13px; color: #d4a017; text-shadow: 0 0 3px rgba(255,255,255,.9); }
+.chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.chip.add { display: grid; place-items: center; border-style: dashed; min-height: 92px; color: var(--ink-2); font-size: 12.5px; background: var(--surface-2); }
+.addform { margin-top: 14px; display: none; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
+.addform.open { display: flex; }
+.addform .input { border-radius: 10px; }
+.addform .err { color: #c0392b; font-size: 12.5px; }
+
+/* ---------- compare ---------- */
+.cmp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.cmp-bar .side { display: flex; align-items: center; gap: 8px; }
+.cmp-bar .dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,.15); flex: none; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.presets .btn { padding: 6px 11px; font-size: 12.5px; }
+.split { position: relative; touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.split canvas.photo { pointer-events: none; }
+.split canvas.over { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; }
+.split-handle { position: absolute; top: 0; bottom: 0; width: 44px; margin-left: -22px; display: grid; place-items: center; cursor: ew-resize; outline: none; }
+.split-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 21px; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.split-handle .knob { position: relative; width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); display: grid; place-items: center; color: #1d1c1a; }
+.split-handle:focus-visible .knob { outline: 2px solid var(--focus); outline-offset: 2px; }
+.split-label { position: absolute; top: 10px; background: rgba(20,20,20,.72); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; pointer-events: none; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.split-label.l { left: 10px; } .split-label.r { right: 10px; }
+.cmp-summary { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; margin-top: 14px; align-items: stretch; }
+@media (max-width: 760px) { .cmp-summary { grid-template-columns: 1fr; } }
+.cmp-card { padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+.cmp-card .sw { width: 54px; height: 54px; border-radius: 10px; flex: none; border: 1px solid rgba(0,0,0,.08); }
+.cmp-card h3 { margin: 0; font-size: 16px; }
+.cmp-card p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.cmp-de { padding: 12px 18px; text-align: center; display: flex; flex-direction: column; justify-content: center; min-width: 210px; }
+.cmp-de .big { font-size: 28px; font-weight: 650; letter-spacing: -.02em; }
+.cmp-de p { margin: 0; font-size: 12.5px; color: var(--ink-2); max-width: 230px; }
+
+/* ---------- shortlist ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.filters .spacer { flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.gcard { overflow: hidden; display: flex; flex-direction: column; }
+.gcard .ph { background: var(--stage); padding: 8px; cursor: pointer; }
+.gcard canvas { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: 4px; background: #6d6d6c; }
+.gcard .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.gcard .row { display: flex; align-items: center; gap: 10px; }
+.gcard .sw { width: 26px; height: 26px; border-radius: 7px; flex: none; border: 1px solid rgba(0,0,0,.1); }
+.gcard h3 { margin: 0; font-size: 15px; line-height: 1.2; }
+.gcard .code { font-size: 12px; color: var(--ink-3); }
+.gcard .facts { font-size: 12.5px; color: var(--ink-2); }
+.gcard .actions { display: flex; gap: 6px; margin-top: auto; flex-wrap: wrap; }
+.gcard .actions .btn { padding: 6px 11px; font-size: 12.5px; }
+.empty { padding: 40px; text-align: center; color: var(--ink-3); }
+
+/* ---------- analyze ---------- */
+.an-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1040px) { .an-grid { grid-template-columns: 1fr; } }
+.panel { padding: 16px 18px 18px; }
+.panel h2 { font-size: 16px; margin: 0; letter-spacing: -.01em; }
+.panel .lede { margin: 3px 0 12px; font-size: 13px; color: var(--ink-3); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid-line { stroke: var(--line); stroke-width: 1; }
+.chart .axis-text { fill: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .axis-title { fill: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.chart .zone { fill: color-mix(in srgb, var(--top) 9%, transparent); stroke: color-mix(in srgb, var(--top) 45%, transparent); stroke-width: 1; }
+.chart .zone-label { fill: var(--top); font-size: 11.5px; font-weight: 650; }
+.chart .lbl { fill: var(--ink); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.chart .lbl.sub { fill: var(--ink-3); font-weight: 500; font-size: 11px; }
+.chart .leader { stroke: var(--ink-3); stroke-width: 1; }
+.chart .pt { cursor: pointer; }
+.chart .pt .ring { fill: none; stroke: var(--surface); stroke-width: 2; }
+.chart .pt .edge { fill: none; stroke: rgba(0,0,0,.42); stroke-width: 1; }
+.chart .pt:hover .edge, .chart .pt:focus .edge, .chart .pt.sel .edge { stroke: var(--ink); stroke-width: 2; }
+.chart .pt:focus { outline: none; }
+.chart .ref .edge { stroke-dasharray: 2 2; }
+.tip { position: absolute; z-index: 10; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.35; box-shadow: 0 6px 20px rgba(0,0,0,.25); min-width: 150px; transform: translate(-50%, calc(-100% - 14px)); }
+.tip b { font-size: 13px; }
+.tip .k { opacity: .7; }
+.chart-foot { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.tbl-wrap { overflow-x: auto; }
+.tbl th { text-align: left; font-size: 11.5px; font-weight: 650; color: var(--ink-2); padding: 9px 10px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+.tbl th button { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; color: inherit; display: inline-flex; gap: 4px; align-items: center; }
+.tbl th[aria-sort] button::after { content: "↕"; opacity: .35; font-size: 10px; }
+.tbl th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; }
+.tbl th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; }
+.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl tbody tr { cursor: pointer; }
+.tbl tbody tr:hover td { background: var(--surface-2); }
+.tbl tbody tr.sel td { background: color-mix(in srgb, var(--focus) 8%, transparent); }
+.tbl .cname { display: flex; align-items: center; gap: 9px; font-weight: 600; white-space: nowrap; }
+.tbl .cname .sw { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); flex: none; }
+.tbl td.r, .tbl th.r { text-align: right; }
+.tbl .wrapcell { min-width: 220px; color: var(--ink-2); }
+.tbl td.nw { white-space: nowrap; }
+.tbl td.under { min-width: 150px; }
+.matrix th, .matrix td { padding: 0; text-align: center; font-size: 11.5px; }
+.matrix th { font-weight: 600; color: var(--ink-2); padding: 4px; white-space: nowrap; }
+.matrix th.rh { text-align: right; padding-right: 8px; }
+.matrix td { width: 44px; height: 34px; border: 2px solid var(--surface); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.matrix .vh { writing-mode: vertical-rl; transform: rotate(180deg); height: 118px; vertical-align: bottom; text-align: left; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11.5px; color: var(--ink-3); }
+.legend-row span { display: inline-flex; gap: 6px; align-items: center; }
+.legend-row i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+/* ---------- decide ---------- */
+.dec-intro { padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.dec-intro h2 { margin: 0 0 4px; font-size: 18px; }
+.dec-intro p { margin: 0; color: var(--ink-2); font-size: 13.5px; max-width: 640px; }
+.dec-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+@media (max-width: 760px) { .dec-pair { grid-template-columns: 1fr; } }
+.dec-opt { appearance: none; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; border-radius: var(--radius); }
+.dec-opt .stage { transition: box-shadow .12s; }
+.dec-opt:hover .stage, .dec-opt:focus-visible .stage { box-shadow: 0 0 0 3px var(--ink); }
+.dec-opt .stage-cap { justify-content: center; font-size: 14px; }
+.progress { height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 14px; }
+.progress i { display: block; height: 100%; background: var(--ink); width: 0; transition: width .2s; }
+.ranking { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.ranking li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.ranking .pos { font-size: 18px; font-weight: 700; width: 28px; color: var(--ink-3); }
+.ranking .sw { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(0,0,0,.1); }
+.ranking .nm { font-weight: 650; }
+.ranking .grow { flex: 1; }
+
+/* ---------- method ---------- */
+.method { margin-top: 26px; }
+.method summary { cursor: pointer; padding: 14px 18px; font-weight: 650; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 8px; }
+.method summary::-webkit-details-marker { display: none; }
+.method summary::before { content: "+"; width: 18px; text-align: center; color: var(--ink-3); }
+.method[open] summary::before { content: "–"; }
+.method .body { padding: 0 18px 16px 44px; font-size: 13.5px; color: var(--ink-2); columns: 2 360px; column-gap: 36px; }
+.method .body p { margin: 0 0 10px; break-inside: avoid; }
+footer { padding: 22px 0 36px; font-size: 12px; color: var(--ink-3); }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 13px; z-index: 50; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stage-ink); font-size: 13px; }
+
+/* ---------- print report ---------- */
+#report { display: none; }
+@media print {
+  @page { size: letter; margin: 13mm 12mm; }
+  body { background: #fff; color: #111; font-size: 11pt; }
+  body > *:not(#report) { display: none !important; }
+  #report { display: block; }
+  .rp-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #111; padding-bottom: 8px; margin-bottom: 12px; }
+  .rp-head h1 { font-size: 20pt; margin: 0; letter-spacing: -.01em; }
+  .rp-head p { margin: 2px 0 0; font-size: 9.5pt; color: #555; }
+  .rp-orig { display: grid; grid-template-columns: 52% 1fr; gap: 14px; margin-bottom: 14px; align-items: start; break-inside: avoid; }
+  .rp-orig img, .rp-item img { width: 100%; border-radius: 4px; display: block; }
+  .rp-orig p, .rp-item p { margin: 0 0 5px; font-size: 9.5pt; }
+  .rp-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .rp-item { break-inside: avoid; border: 1px solid #ccc; border-radius: 6px; padding: 8px; }
+  .rp-item h2 { font-size: 12pt; margin: 6px 0 2px; display: flex; align-items: center; gap: 6px; }
+  .rp-item .chips { display: flex; gap: 6px; margin: 4px 0 6px; }
+  .rp-item .chips span { width: 34px; height: 20px; border-radius: 3px; border: 1px solid #999; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rp-item .note { font-style: italic; }
+  .rp-foot { margin-top: 12px; font-size: 8.5pt; color: #555; border-top: 1px solid #ccc; padding-top: 6px; }
+  img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z" fill="#D1C7B8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 28v-8h6v8" fill="#EDECE6" stroke="currentColor" stroke-width="1.6"/></svg>
+      <div><b>1206 Birch · Exterior color study</b><span>Sherwin-Williams body colors · SW 7005 Pure White trim</span></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" data-view="visualize" aria-selected="true">Visualize</button>
+      <button class="tab" role="tab" data-view="compare" aria-selected="false">Compare</button>
+      <button class="tab" role="tab" data-view="shortlist" aria-selected="false">Shortlist</button>
+      <button class="tab" role="tab" data-view="analyze" aria-selected="false">Analyze</button>
+      <button class="tab" role="tab" data-view="decide" aria-selected="false">Blind test</button>
+    </nav>
+    <button class="icon-btn" id="shareBtn" title="Copy a link to this exact view" aria-label="Copy link to this view">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="controls" aria-label="Lighting and trim">
+  <div class="wrap">
+    <div class="ctl">
+      <span class="eyebrow">Light</span>
+      <div class="seg" id="lightSeg" role="group" aria-label="Lighting simulation"></div>
+    </div>
+    <div class="ctl">
+      <span class="eyebrow">Trim</span>
+      <select class="input" id="trimSel" aria-label="Trim color">
+        <option value="sw7005">Pure White · SW 7005</option>
+        <option value="existing">Existing cream (as photographed)</option>
+        <option value="custom">Custom trim color…</option>
+      </select>
+      <input type="color" class="swatch-input" id="trimCustom" aria-label="Custom trim color" hidden>
+    </div>
+    <span class="light-note" id="lightNote"></span>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- ================= VISUALIZE ================= -->
+  <section class="view" id="view-visualize" role="tabpanel" aria-label="Visualize">
+    <div class="viz">
+      <div class="viz-main">
+        <div class="stage" id="vizStage">
+          <canvas class="photo" id="vizCanvas" aria-label="House rendered in the selected color"></canvas>
+          <div class="hold-flag" id="holdFlag" hidden>ORIGINAL</div>
+          <canvas class="loupe" id="loupe" width="440" height="440" hidden></canvas>
+          <div class="loading" id="vizLoading">Preparing calibrated renders…</div>
+          <div class="stage-cap"><span><b id="capName">—</b> <span class="muted" id="capCode"></span></span><span class="muted" id="capLight"></span></div>
+        </div>
+        <div class="stage-tools">
+          <button class="btn" id="prevBtn" aria-label="Previous color"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4 6 10l6 6"/></svg></button>
+          <button class="btn hold" id="holdBtn">Hold to see original <kbd>Space</kbd></button>
+          <button class="btn" id="nextBtn" aria-label="Next color"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m8 4 6 6-6 6"/></svg></button>
+          <span class="hint kbd-only">← → to step through colors</span>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="squintBtn" aria-pressed="false" title="Blur the image to judge overall value and contrast, like squinting from the curb">Squint test</button>
+          <button class="btn ghost" id="loupeBtn" aria-pressed="false" title="Magnify edges and texture">Loupe</button>
+          <button class="btn ghost" id="dlBtn" title="Download this render as a JPEG">Download</button>
+        </div>
+      </div>
+      <aside class="card detail" id="detail" aria-live="polite">
+        <div class="detail-head"><span class="tier" id="dTier"></span><button class="star" id="dStar" aria-pressed="false"><span class="glyph">☆</span><span class="lbl">Star</span></button></div>
+        <h2 id="dName">—</h2>
+        <div class="sub"><span id="dCode"></span></div>
+        <div class="pair">
+          <figure><div class="sw" id="dChip"></div><figcaption>Paint chip<br><span class="num" id="dHex"></span></figcaption></figure>
+          <figure><div class="sw" id="dWall"></div><figcaption id="dWallCap">How it reads on your wall</figcaption></figure>
+        </div>
+        <dl class="metrics">
+          <div><dt>LRV (lightness)</dt><dd class="num" id="mLrv">—</dd></div>
+          <div><dt>Warmth · CIELAB b*</dt><dd class="num" id="mWarm">—</dd></div>
+          <div><dt>Contrast vs trim</dt><dd class="num" id="mCon">—</dd></div>
+          <div><dt>Closest candidate</dt><dd id="mTwin">—</dd></div>
+        </dl>
+        <p class="kv"><b>Undertone</b> · <span id="dUnder"></span></p>
+        <p class="verdict" id="dVerdict"></p>
+        <label class="notes-label" for="dNotes">My notes</label>
+        <textarea id="dNotes" rows="3" placeholder="e.g. loved it at 5 pm; check against the roof"></textarea>
+        <button class="btn ghost" id="dRemove" style="margin-top:10px" hidden>Remove this custom color</button>
+      </aside>
+      <div class="card fan">
+        <div class="fan-groups" id="fan"></div>
+        <form class="addform" id="addForm" autocomplete="off">
+          <input class="input" id="addName" placeholder="Name (e.g. Agreeable Gray)" maxlength="40" required>
+          <input class="input" id="addCode" placeholder="Code (e.g. SW 7029)" maxlength="16" style="width:150px">
+          <input type="color" class="swatch-input" id="addColor" value="#d1cbc1" aria-label="Pick color">
+          <input class="input num" id="addHex" placeholder="#D1CBC1" maxlength="7" style="width:110px" aria-label="Hex value">
+          <button class="btn primary" type="submit">Add color</button>
+          <button class="btn ghost" type="button" id="addCancel">Cancel</button>
+          <span class="err" id="addErr"></span>
+          <span class="hint">Tip: copy the hex from the color's page on sherwin-williams.com.</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section class="view" id="view-compare" role="tabpanel" aria-label="Compare" hidden>
+    <div class="cmp-bar">
+      <div class="side"><span class="dot" id="cmpDotA"></span><select class="input" id="cmpA" aria-label="Left side color"></select></div>
+      <button class="btn" id="cmpSwap" title="Swap sides" aria-label="Swap sides"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-3-3M16 13H4l3 3"/></svg></button>
+      <div class="side"><span class="dot" id="cmpDotB"></span><select class="input" id="cmpB" aria-label="Right side color"></select></div>
+      <div class="presets" id="cmpPresets"></div>
+    </div>
+    <div class="stage">
+      <div class="split" id="split">
+        <canvas class="photo" id="cmpCanvasB" aria-label="Right side color"></canvas>
+        <canvas class="photo over" id="cmpCanvasA" aria-label="Left side color"></canvas>
+        <span class="split-label l" id="cmpLabelA"></span><span class="split-label r" id="cmpLabelB"></span>
+        <div class="split-handle" id="splitHandle" role="slider" tabindex="0" aria-label="Divider position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="knob"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5 3 10l5 5M12 5l5 5-5 5"/></svg></span>
+        </div>
+      </div>
+      <div class="stage-cap"><span class="muted">Drag the divider · ← → when focused</span><span class="muted" id="cmpLight"></span></div>
+    </div>
+    <div class="cmp-summary">
+      <div class="card cmp-card" id="cmpCardA"></div>
+      <div class="card cmp-de" id="cmpDE"></div>
+      <div class="card cmp-card" id="cmpCardB"></div>
+    </div>
+  </section>
+
+  <!-- ================= SHORTLIST ================= -->
+  <section class="view" id="view-shortlist" role="tabpanel" aria-label="Shortlist" hidden>
+    <div class="filters">
+      <div class="seg" id="filterSeg" role="group" aria-label="Filter colors"></div>
+      <span class="spacer"></span>
+      <button class="btn primary" id="printBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 8V3h8v5M6 14H4V8h12v6h-2M6 12h8v5H6z"/></svg>Print shortlist report</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ================= ANALYZE ================= -->
+  <section class="view" id="view-analyze" role="tabpanel" aria-label="Analyze" hidden>
+    <div class="an-grid">
+      <div class="card panel">
+        <h2>Lightness vs warmth</h2>
+        <p class="lede">LRV (how much light the paint reflects) against CIELAB b* (yellow–blue axis). Dots are the actual paint colors; click one to view it on the house.</p>
+        <div class="chart" id="scatter"></div>
+        <p class="chart-foot" id="scatterFoot"></p>
+      </div>
+      <div class="card panel">
+        <h2>How different are they, really?</h2>
+        <p class="lede">CIEDE2000 color difference (ΔE₀₀) between chips. Below ~1 the eye can't tell them apart; below ~2 only side-by-side.</p>
+        <div class="tbl-wrap" id="matrix"></div>
+        <div class="legend-row" id="matrixLegend"></div>
+      </div>
+    </div>
+    <div class="card panel" style="margin-top:18px">
+      <h2>Specification &amp; resale comparison</h2>
+      <p class="lede">Click a column to sort, a row to load that color.</p>
+      <div class="tbl-wrap"><table class="tbl" id="specTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ================= DECIDE ================= -->
+  <section class="view" id="view-decide" role="tabpanel" aria-label="Blind test" hidden>
+    <div class="card dec-intro">
+      <div style="flex:1; min-width:260px">
+        <h2>Blind A/B test</h2>
+        <p>Names and tiers are hidden so the labels can't sway you. Pick the house you'd rather pull up to. A short series of head-to-head picks (binary insertion, about 13 for seven colors) produces your personal ranking. Keys: <kbd>←</kbd> A · <kbd>→</kbd> B.</p>
+      </div>
+      <div class="ctl" style="flex-wrap:wrap">
+        <select class="input" id="decSet" aria-label="Which colors to include">
+          <option value="all">All 7 candidates</option>
+          <option value="starred">Starred only</option>
+          <option value="all+custom">Candidates + your colors</option>
+        </select>
+        <button class="btn primary" id="decStart">Start</button>
+      </div>
+    </div>
+    <div id="decStage" hidden>
+      <div class="progress"><i id="decProg"></i></div>
+      <p class="hint" id="decCount" style="margin:8px 0 0"></p>
+      <div class="dec-pair">
+        <button class="dec-opt" id="decA" aria-label="Choose A (left)"><span class="stage" style="display:block"><canvas class="photo" id="decCanvasA"></canvas><span class="stage-cap"><b>A</b></span></span></button>
+        <button class="dec-opt" id="decB" aria-label="Choose B (right)"><span class="stage" style="display:block"><canvas class="photo" id="decCanvasB"></canvas><span class="stage-cap"><b>B</b></span></span></button>
+      </div>
+    </div>
+    <div id="decResult" hidden>
+      <div class="filters" style="margin-top:18px"><h2 style="margin:0;font-size:17px">Your ranking</h2><span class="spacer"></span><button class="btn" id="decStarTop">Star my top 3</button><button class="btn ghost" id="decRestart">Run again</button></div>
+      <ol class="ranking" id="decRanking"></ol>
+    </div>
+  </section>
+
+  <details class="card method" id="method">
+    <summary>How these renders were made, and their limits</summary>
+    <div class="body" id="methodBody"></div>
+  </details>
+  <footer>Renders are calibrated simulations, not paint. Before committing, view large physical samples (at least 2 × 2 ft) on a sunny and a shaded wall in the morning, at midday and in the evening.</footer>
+</main>
+
+<div id="report" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script id="app-data" type="application/json">__APP_DATA__</script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs = {}) { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smoothstep = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const fmt = (v, d = 1) => (v == null || Number.isNaN(v)) ? '—' : v.toFixed(d);
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 1800); }
+const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
+
+const DATA = JSON.parse($('#app-data').textContent);
+const [W, H] = DATA.size;
+document.documentElement.style.setProperty('--ar', `${W} / ${H}`);
+
+/* =====================================================================
+   Colour science (sRGB / D65)
+   ===================================================================== */
+const s2l = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+const l2s = c => c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+const hexToRgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const rgbToHex = rgb => '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+const hexToLin = h => hexToRgb(h).map(v => s2l(v / 255));
+const linToRgb = lin => lin.map(v => l2s(clamp(v, 0, 1)) * 255);
+const luma = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+function linToLab([r, g, b]) {
+  const X = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047;
+  const Y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b;
+  const Z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883;
+  const d = 6 / 29, f = t => t > d * d * d ? Math.cbrt(t) : t / (3 * d * d) + 4 / 29;
+  const fx = f(X), fy = f(Y), fz = f(Z);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+function dE00([L1, a1, b1], [L2, a2, b2]) {
+  const rad = Math.PI / 180, deg = 180 / Math.PI, p7 = x => x ** 7;
+  const C1 = Math.hypot(a1, b1), C2 = Math.hypot(a2, b2), Cb = (C1 + C2) / 2;
+  const G = 0.5 * (1 - Math.sqrt(p7(Cb) / (p7(Cb) + p7(25))));
+  const a1p = (1 + G) * a1, a2p = (1 + G) * a2;
+  const C1p = Math.hypot(a1p, b1), C2p = Math.hypot(a2p, b2);
+  const h1p = (Math.atan2(b1, a1p) * deg + 360) % 360, h2p = (Math.atan2(b2, a2p) * deg + 360) % 360;
+  const dLp = L2 - L1, dCp = C2p - C1p;
+  let dhp = 0;
+  if (C1p * C2p !== 0) { dhp = h2p - h1p; if (dhp > 180) dhp -= 360; else if (dhp < -180) dhp += 360; }
+  const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dhp * rad / 2);
+  const Lbp = (L1 + L2) / 2, Cbp = (C1p + C2p) / 2;
+  let hbp;
+  if (C1p * C2p === 0) hbp = h1p + h2p;
+  else if (Math.abs(h1p - h2p) <= 180) hbp = (h1p + h2p) / 2;
+  else hbp = (h1p + h2p < 360) ? (h1p + h2p + 360) / 2 : (h1p + h2p - 360) / 2;
+  const T = 1 - 0.17 * Math.cos((hbp - 30) * rad) + 0.24 * Math.cos(2 * hbp * rad) + 0.32 * Math.cos((3 * hbp + 6) * rad) - 0.20 * Math.cos((4 * hbp - 63) * rad);
+  const dTheta = 30 * Math.exp(-(((hbp - 275) / 25) ** 2));
+  const Rc = 2 * Math.sqrt(p7(Cbp) / (p7(Cbp) + p7(25)));
+  const Sl = 1 + 0.015 * (Lbp - 50) ** 2 / Math.sqrt(20 + (Lbp - 50) ** 2);
+  const Sc = 1 + 0.045 * Cbp, Sh = 1 + 0.015 * Cbp * T;
+  const Rt = -Math.sin(2 * dTheta * rad) * Rc;
+  return Math.sqrt((dLp / Sl) ** 2 + (dCp / Sc) ** 2 + (dHp / Sh) ** 2 + Rt * (dCp / Sc) * (dHp / Sh));
+}
+function deVerdict(d) {
+  if (d < 1) return 'Indistinguishable. Decide on samples, price or availability.';
+  if (d < 2) return 'Barely perceptible, and only side by side.';
+  if (d < 3.5) return 'Subtle, but visible side by side.';
+  if (d < 6) return 'Clearly different up close and from the curb.';
+  return 'Obviously different colors.';
+}
+
+/* =====================================================================
+   Colour catalogue
+   ===================================================================== */
+const CAL = DATA.calibration;
+const RHO_OLD_S = CAL.rho_old_stucco, RHO_OLD_T = CAL.rho_old_trim;
+const CURRENT_HEX = rgbToHex(linToRgb(RHO_OLD_S));
+const TRIM = DATA.colors.trim;
+const TRIM_LRV = luma(hexToLin(TRIM.hex)) * 100;
+const TIERS = [
+  { id: 'Baseline', label: 'Current', icon: '●' },
+  { id: 'Top Pick', label: 'Top picks', icon: '★' },
+  { id: 'Good Alternative', label: 'Good alternatives', icon: '◆' },
+  { id: 'Caution', label: 'Caution', icon: '▲' },
+  { id: 'Custom', label: 'Your colors', icon: '+' },
+];
+const tierOf = id => TIERS.find(t => t.id === id) || TIERS[4];
+const LS_KEY = 'birch1206-exterior.v1';
+const store = (() => { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch { return {}; } })();
+
+function makeColor(c) {
+  const isOrig = !c.hex;
+  const swatch = c.hex || CURRENT_HEX;
+  const lin = isOrig ? RHO_OLD_S.slice() : hexToLin(c.hex);
+  const lab = linToLab(lin);
+  const rgb = hexToRgb(swatch);
+  return { ...c, isOrig, swatch, lin, lab, lrvCalc: luma(lin) * 100, warmth: lab[2], chroma: Math.hypot(lab[1], lab[2]), rb: rgb[0] - rgb[2] };
+}
+let COLORS = [];
+function rebuildColors() {
+  const base = DATA.colors.bodies.map(makeColor);
+  const custom = (state.custom || []).map(c => makeColor({ ...c, tier: 'Custom', undertone: c.undertone || '—', notes: c.notes || 'Your own color: no resale verdict.' }));
+  COLORS = [...base, ...custom];
+  const order = TIERS.map(t => t.id);
+  COLORS.sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
+  const cands = COLORS.filter(c => !c.isOrig);
+  for (const c of COLORS) {
+    let best = null;
+    for (const o of cands) { if (o.id === c.id) continue; const d = dE00(c.lab, o.lab); if (!best || d < best.d) best = { d, c: o }; }
+    c.twin = best;
+    c.trimContrast = TRIM_LRV - c.lrvCalc;
+  }
+}
+const byId = id => COLORS.find(c => c.id === id) || COLORS.find(c => c.id === 'sw7036') || COLORS[0];
+
+/* =====================================================================
+   State, persistence, deep links
+   ===================================================================== */
+const state = {
+  view: 'visualize', selected: store.selected || 'sw7036', light: store.light || 'overcast',
+  trim: store.trim || 'sw7005', trimCustom: store.trimCustom || '#F3F1EA',
+  stars: new Set(store.stars || []), notes: store.notes || {}, custom: store.custom || [],
+  cmp: { a: 'original', b: store.selected && store.selected !== 'original' ? store.selected : 'sw7036', pos: 50 },
+  filter: 'all', squint: false, loupe: false, holding: false, decide: store.decide || null,
+};
+function persist() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({ selected: state.selected, light: state.light, trim: state.trim, trimCustom: state.trimCustom,
+      stars: [...state.stars], notes: state.notes, custom: state.custom, decide: state.decide }));
+  } catch { /* private mode / file:// quota: ignore */ }
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get('v') && $(`#view-${p.get('v')}`)) state.view = p.get('v');
+  if (p.get('c')) state.selected = p.get('c');
+  if (p.get('l') && LIGHTS[p.get('l')]) state.light = p.get('l');
+  if (p.get('t')) { const t = p.get('t'); if (t === 'sw7005' || t === 'existing') state.trim = t; else if (/^[0-9a-f]{6}$/i.test(t)) { state.trim = 'custom'; state.trimCustom = '#' + t.toUpperCase(); } }
+  if (p.get('a')) state.cmp.a = p.get('a');
+  if (p.get('b')) state.cmp.b = p.get('b');
+}
+let hashTimer;
+function writeHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => {
+    const p = new URLSearchParams();
+    p.set('v', state.view); p.set('c', state.selected); p.set('l', state.light);
+    p.set('t', state.trim === 'custom' ? state.trimCustom.slice(1) : state.trim);
+    if (state.view === 'compare') { p.set('a', state.cmp.a); p.set('b', state.cmp.b); }
+    history.replaceState(null, '', '#' + p.toString());
+  }, 120);
+}
+
+/* =====================================================================
+   Lighting
+   ===================================================================== */
+const ICONS = {
+  overcast: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 15.5h8.5a3.3 3.3 0 0 0 .3-6.6A4.8 4.8 0 0 0 5.6 8.7 3.4 3.4 0 0 0 6 15.5z"/></svg>',
+  sun: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4"/></svg>',
+  shade: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-5M10 13c-4 0-6-2.2-6-5a6 6 0 0 1 12 0c0 2.8-2 5-6 5z"/></svg>',
+  golden: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 15h15M5.5 15a4.5 4.5 0 0 1 9 0M10 5v2M4.2 8.2l1.3 1.3M15.8 8.2l-1.3 1.3"/></svg>',
+};
+/* Synthetic light = global illuminant change in linear light (exposure, white point, contrast,
+   saturation). If an AI-relit base exists for a mode, it is used instead (real shadows). */
+const LIGHTS = {
+  overcast: { label: 'Overcast', long: 'Overcast daylight, as photographed', T: null },
+  sun: { label: 'Bright sun', long: 'Bright California sun', T: { exp: 1.30, gain: [1.04, 1.0, 0.905], contrast: 1.08, sat: 1.05 } },
+  shade: { label: 'Tree shade', long: 'Open tree shade (cool skylight)', T: { exp: 0.80, gain: [0.93, 0.99, 1.10], contrast: 0.95, sat: 0.95 } },
+  golden: { label: 'Golden hour', long: 'Golden hour, low warm sun', T: { exp: 1.0, gain: [1.20, 0.99, 0.74], contrast: 1.04, sat: 1.04 } },
+};
+function lightPlan(mode) {
+  const ai = DATA.bases[mode];
+  if (mode !== 'overcast' && ai) return { base: mode, T: null, note: `${LIGHTS[mode].long} · AI-relit photo with calibrated paint` };
+  if (mode === 'overcast') return { base: 'overcast', T: null, note: 'The original photo (soft overcast light) with calibrated paint' };
+  return { base: 'overcast', T: LIGHTS[mode].T, note: `${LIGHTS[mode].long} · simulated as a global shift in light color and strength` };
+}
+
+/* =====================================================================
+   Render engine: identical formula to pipeline/02_render.py
+     out = lin − a·w·lin + a·L·ρnew − a·(1−w)·L·ρold   (per painted region)
+   ===================================================================== */
+const Engine = (() => {
+  const N = W * H;
+  const DEC = new Float32Array(256); for (let i = 0; i < 256; i++) DEC[i] = s2l(i / 255);
+  const ENC_MAX = 2.5, ENC_N = 65536, ENC_K = ENC_N / ENC_MAX;
+  const softClip = v => v > 0.85 ? 0.85 + 0.15 * (1 - Math.exp(-(v - 0.85) / 0.15)) : v;
+  const lutCache = new Map();
+  function lutFor(T) {
+    const key = T ? JSON.stringify(T) : 'id';
+    if (lutCache.has(key)) return lutCache.get(key);
+    const lut = new Uint8Array(ENC_N + 1);
+    for (let i = 0; i <= ENC_N; i++) {
+      let v = i / ENC_K;
+      if (T && T.contrast !== 1) v = v > 0 ? 0.18 * Math.pow(v / 0.18, T.contrast) : 0;
+      lut[i] = Math.floor(l2s(softClip(v)) * 255 + 0.5);
+    }
+    lutCache.set(key, lut);
+    return lut;
+  }
+  async function decode(url) {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    return ctx.getImageData(0, 0, c.width, c.height).data;
+  }
+  let aS, aT, wS, wT, painted;
+  const bases = {};
+  let ready = null;
+  function init() {
+    if (ready) return ready;
+    ready = (async () => {
+      const m = await decode(DATA.masks);
+      aS = new Float32Array(N); aT = new Float32Array(N); wS = new Float32Array(N); wT = new Float32Array(N);
+      const idx = [];
+      for (let i = 0; i < N; i++) {
+        const s = m[4 * i] / 255, t = m[4 * i + 1] / 255;
+        aS[i] = s; aT[i] = t; wS[i] = smoothstep(0.85, 0.98, s); wT[i] = smoothstep(0.85, 0.98, t);
+        if (s > 0 || t > 0) idx.push(i);
+      }
+      painted = Uint32Array.from(idx);
+      await base('overcast');
+    })();
+    return ready;
+  }
+  async function base(id) {
+    if (bases[id]) return bases[id];
+    const b = DATA.bases[id];
+    const [px, lt] = await Promise.all([decode(b.base), decode(b.light)]);
+    const lin = new Float32Array(3 * N), L = new Float32Array(3 * N), sc = b.lightScale;
+    for (let i = 0, j = 0; i < N; i++, j += 3) {
+      const k = 4 * i;
+      lin[j] = DEC[px[k]]; lin[j + 1] = DEC[px[k + 1]]; lin[j + 2] = DEC[px[k + 2]];
+      L[j] = DEC[lt[k]] * sc; L[j + 1] = DEC[lt[k + 1]] * sc; L[j + 2] = DEC[lt[k + 2]] * sc;
+    }
+    bases[id] = { lin, L, rgba: new Uint8ClampedArray(px) };
+    return bases[id];
+  }
+  function compute(baseId, body, trim, T) {
+    const B = bases[baseId], lin = B.lin, L = B.L;
+    const out = new ImageData(W, H), d = out.data;
+    const lut = lutFor(T);
+    const RS = RHO_OLD_S, RT = RHO_OLD_T;
+    const g0 = T ? T.exp * T.gain[0] : 1, g1 = T ? T.exp * T.gain[1] : 1, g2 = T ? T.exp * T.gain[2] : 1, sat = T ? T.sat : 1;
+    const put = (i, r, g, b) => {
+      if (T) {
+        r *= g0; g *= g1; b *= g2;
+        if (sat !== 1) { const y = 0.2126 * r + 0.7152 * g + 0.0722 * b; r = y + (r - y) * sat; g = y + (g - y) * sat; b = y + (b - y) * sat; }
+      }
+      const k = 4 * i;
+      d[k] = lut[r <= 0 ? 0 : r >= ENC_MAX ? ENC_N : (r * ENC_K + 0.5) | 0];
+      d[k + 1] = lut[g <= 0 ? 0 : g >= ENC_MAX ? ENC_N : (g * ENC_K + 0.5) | 0];
+      d[k + 2] = lut[b <= 0 ? 0 : b >= ENC_MAX ? ENC_N : (b * ENC_K + 0.5) | 0];
+      d[k + 3] = 255;
+    };
+    if (T) { for (let i = 0, j = 0; i < N; i++, j += 3) put(i, lin[j], lin[j + 1], lin[j + 2]); }
+    else d.set(B.rgba);
+    if (body || trim) {
+      for (let n = 0; n < painted.length; n++) {
+        const i = painted[n], j = 3 * i;
+        const l0 = lin[j], l1 = lin[j + 1], l2 = lin[j + 2];
+        let r = l0, g = l1, b = l2;
+        const L0 = L[j], L1 = L[j + 1], L2 = L[j + 2];
+        if (body) { const a = aS[i]; if (a > 0) { const aw = a * wS[i], an = a - aw;
+          r += -aw * l0 + a * L0 * body[0] - an * L0 * RS[0];
+          g += -aw * l1 + a * L1 * body[1] - an * L1 * RS[1];
+          b += -aw * l2 + a * L2 * body[2] - an * L2 * RS[2]; } }
+        if (trim) { const a = aT[i]; if (a > 0) { const aw = a * wT[i], an = a - aw;
+          r += -aw * l0 + a * L0 * trim[0] - an * L0 * RT[0];
+          g += -aw * l1 + a * L1 * trim[1] - an * L1 * RT[1];
+          b += -aw * l2 + a * L2 * trim[2] - an * L2 * RT[2]; } }
+        put(i, r, g, b);
+      }
+    }
+    return out;
+  }
+  // canvas cache (LRU)
+  const cache = new Map(), MAX = 24;   // ~2.8 MB per cached render
+  async function render({ body, trim, light }) {
+    await init();
+    const plan = lightPlan(light);
+    await base(plan.base);
+    const key = `${plan.base}|${body ? body.join(',') : '-'}|${trim ? trim.join(',') : '-'}|${plan.T ? light : '-'}`;
+    if (cache.has(key)) { const c = cache.get(key); cache.delete(key); cache.set(key, c); return c; }
+    const img = compute(plan.base, body, trim, plan.T);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    c.getContext('2d').putImageData(img, 0, 0);
+    cache.set(key, c);
+    if (cache.size > MAX) cache.delete(cache.keys().next().value);
+    return c;
+  }
+  // how a paint reads on a typically-lit patch of this wall in a given light (sRGB 0-255)
+  function onWall(rhoLin, light) {
+    const plan = lightPlan(light);
+    const wl = DATA.bases[plan.base].wallLightLit;
+    let v = rhoLin.map((x, i) => x * wl[i]);
+    const T = plan.T;
+    if (T) {
+      v = v.map((x, i) => x * T.exp * T.gain[i]);
+      const y = luma(v); v = v.map(x => y + (x - y) * T.sat);
+      v = v.map(x => x > 0 ? 0.18 * Math.pow(x / 0.18, T.contrast) : 0);
+    }
+    return v.map(x => clamp(Math.round(l2s(softClip(Math.max(0, x))) * 255), 0, 255));
+  }
+  return { init, render, onWall };
+})();
+
+function trimRho() {
+  if (state.trim === 'existing') return null;
+  if (state.trim === 'custom') return hexToLin(state.trimCustom);
+  return hexToLin(TRIM.hex);
+}
+function specFor(color, light = state.light) {
+  if (!color || color.isOrig) return { body: null, trim: null, light };
+  return { body: color.lin, trim: trimRho(), light };
+}
+function trimLabel() {
+  if (state.trim === 'existing') return 'existing cream trim';
+  if (state.trim === 'custom') return `custom trim ${state.trimCustom}`;
+  return `${TRIM.name} trim`;
+}
+const draw = (canvas, src) => { if (canvas.width !== W) { canvas.width = W; canvas.height = H; } canvas.getContext('2d').drawImage(src, 0, 0); };
+
+/* =====================================================================
+   Global controls: tabs, light, trim, share
+   ===================================================================== */
+function setView(v) {
+  state.view = v;
+  for (const t of $$('.tab')) t.setAttribute('aria-selected', String(t.dataset.view === v));
+  for (const s of $$('.view')) s.hidden = s.id !== `view-${v}`;
+  if (v === 'visualize') showViz();
+  if (v === 'compare') showCompare();
+  if (v === 'shortlist') showGrid();
+  if (v === 'analyze') showAnalyze();
+  if (v === 'decide') showDecide();
+  writeHash();
+}
+function buildLightSeg() {
+  const seg = $('#lightSeg'); seg.textContent = '';
+  for (const [id, L] of Object.entries(LIGHTS)) {
+    const b = el('button', { 'aria-pressed': String(state.light === id), title: lightPlan(id).note, onclick: () => setLight(id) });
+    b.innerHTML = ICONS[id];
+    b.append(el('span', { text: L.label + (id !== 'overcast' && DATA.bases[id] ? ' (AI)' : '') }));
+    seg.append(b);
+  }
+}
+function setLight(id) {
+  state.light = id;
+  for (const [i, b] of $$('#lightSeg button').entries()) b.setAttribute('aria-pressed', String(Object.keys(LIGHTS)[i] === id));
+  $('#lightNote').textContent = lightPlan(id).note;
+  persist(); writeHash(); refresh();
+}
+function setTrim(v) {
+  state.trim = v;
+  $('#trimSel').value = v;
+  $('#trimCustom').hidden = v !== 'custom';
+  $('#trimCustom').value = state.trimCustom.toLowerCase();
+  persist(); writeHash(); refresh();
+}
+function refresh() {
+  if (state.view === 'visualize') showViz();
+  if (state.view === 'compare') showCompare();
+  if (state.view === 'shortlist') showGrid();
+  if (state.view === 'decide' && dec.active) showPair();
+  updateDetail();
+}
+
+/* =====================================================================
+   VISUALIZE
+   ===================================================================== */
+const vizCanvas = $('#vizCanvas');
+vizCanvas.width = W; vizCanvas.height = H;
+let vizToken = 0;
+async function showViz() {
+  const c = byId(state.selected);
+  const token = ++vizToken;
+  const src = await Engine.render(state.holding ? specFor(null) : specFor(c));
+  if (token !== vizToken) return;
+  draw(vizCanvas, src);
+  $('#vizLoading').hidden = true;
+  $('#holdFlag').hidden = !state.holding || c.isOrig;
+  $('#capName').textContent = state.holding ? 'Original exterior' : c.name;
+  $('#capCode').textContent = state.holding ? '(as photographed)' : (c.isOrig ? '(as photographed)' : `${c.code} · ${trimLabel()}`);
+  $('#capLight').textContent = LIGHTS[state.light].long;
+  if (state.loupe && lastLoupe) drawLoupe(lastLoupe);
+  // warm the cache for neighbours
+  const nav = navOrder(); const i = nav.indexOf(c.id);
+  for (const id of [nav[(i + 1) % nav.length], nav[(i - 1 + nav.length) % nav.length]]) setTimeout(() => Engine.render(specFor(byId(id))), 30);
+}
+function navOrder() { return COLORS.map(c => c.id); }
+function select(id, opts = {}) {
+  state.selected = byId(id).id;
+  persist(); writeHash();
+  updateFan(); updateDetail();
+  if (opts.view && opts.view !== state.view) setView(opts.view);
+  else if (state.view === 'visualize') showViz();
+  if (state.view === 'analyze') { markSelected(); }
+}
+function step(dir) { const nav = navOrder(); const i = nav.indexOf(state.selected); select(nav[(i + dir + nav.length) % nav.length]); }
+
+function updateDetail() {
+  const c = byId(state.selected);
+  const tier = tierOf(c.tier);
+  const t = $('#dTier'); t.dataset.tier = c.tier; t.textContent = `${tier.icon} ${c.tier === 'Baseline' ? 'Current color' : c.tier}`;
+  $('#dName').textContent = c.name;
+  $('#dCode').textContent = c.isOrig ? 'Existing paint · estimated from the photo' : `${c.code}`;
+  $('#dChip').style.background = c.swatch;
+  $('#dHex').textContent = c.isOrig ? `≈ ${c.swatch} (estimated)` : c.swatch;
+  const wall = Engine.onWall(c.lin, state.light);
+  $('#dWall').style.background = rgbToHex(wall);
+  $('#dWallCap').textContent = `On your wall · ${LIGHTS[state.light].label.toLowerCase()}`;
+  $('#mLrv').innerHTML = ''; $('#mLrv').append(fmt(c.lrvCalc, 0), el('small', { text: c.isOrig ? 'estimated' : (c.lrv != null ? `SW lists ${c.lrv}` : 'from hex') }));
+  $('#mWarm').innerHTML = ''; $('#mWarm').append(fmt(c.warmth, 1), el('small', { text: c.warmth < 6 ? 'cool / gray' : c.warmth < 12 ? 'warm-neutral' : c.warmth < 16 ? 'warm' : 'strongly warm' }));
+  const con = c.trimContrast;
+  $('#mCon').innerHTML = ''; $('#mCon').append(`${fmt(con, 0)} LRV`, el('small', { text: con < 20 ? 'soft: trim recedes' : con < 32 ? 'balanced' : 'crisp, high contrast' }));
+  $('#mTwin').innerHTML = '';
+  if (c.twin) $('#mTwin').append(c.twin.c.name, el('small', { text: `ΔE₀₀ ${fmt(c.twin.d, 1)}${c.twin.d < 1 ? ' · indistinguishable' : c.twin.d < 2 ? ' · near twin' : ''}` }));
+  $('#dUnder').textContent = c.undertone || '—';
+  $('#dVerdict').textContent = c.notes || '';
+  const n = $('#dNotes'); if (document.activeElement !== n) n.value = state.notes[c.id] || '';
+  const st = $('#dStar'); st.setAttribute('aria-pressed', String(state.stars.has(c.id)));
+  st.querySelector('.glyph').textContent = state.stars.has(c.id) ? '★' : '☆';
+  st.querySelector('.lbl').textContent = state.stars.has(c.id) ? 'Starred' : 'Star';
+  st.hidden = c.isOrig;
+  $('#dRemove').hidden = c.tier !== 'Custom';
+}
+function toggleStar(id) {
+  if (state.stars.has(id)) state.stars.delete(id); else state.stars.add(id);
+  persist(); updateDetail(); updateFan();
+  if (state.view === 'shortlist') showGrid();
+  if (state.view === 'analyze') buildTable();
+}
+
+function buildFan() {
+  const fan = $('#fan'); fan.textContent = '';
+  for (const tier of TIERS) {
+    const items = COLORS.filter(c => c.tier === tier.id);
+    if (!items.length && tier.id !== 'Custom') continue;
+    const chips = el('div', { class: 'chips' });
+    for (const c of items) {
+      const chip = el('button', { class: 'chip', 'data-id': c.id, 'aria-pressed': 'false', title: `${c.name}${c.isOrig ? '' : ' · ' + c.code + ' · ' + c.swatch}`, onclick: () => select(c.id) },
+        el('div', { class: 'sw', style: `--c:${c.swatch}` }),
+        el('span', { class: 'meta' }, el('span', { class: 'nm', text: c.isOrig ? 'Original' : c.name }), el('span', { class: 'cd', text: c.isOrig ? 'as photographed' : c.code })),
+        el('span', { class: 'st', text: '', 'aria-hidden': 'true' }));
+      chips.append(chip);
+    }
+    if (tier.id === 'Custom') chips.append(el('button', { class: 'chip add', type: 'button', onclick: openAdd }, '+ Add a color'));
+    fan.append(el('div', { class: 'fan-group' }, el('div', { class: 'eyebrow' }, el('span', { class: 'tier', 'data-tier': tier.id, text: `${tier.icon} ${tier.label}` })), chips));
+  }
+  updateFan();
+}
+function updateFan() {
+  for (const chip of $$('#fan .chip[data-id]')) {
+    const id = chip.dataset.id;
+    chip.setAttribute('aria-pressed', String(id === state.selected));
+    chip.querySelector('.st').textContent = state.stars.has(id) ? '★' : '';
+  }
+  const cur = $('#fan .chip[aria-pressed="true"]'), fan = $('#fan');
+  if (cur) {   // keep the selected chip in view horizontally without scrolling the page
+    const fr = fan.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+    if (cr.left < fr.left || cr.right > fr.right) fan.scrollLeft += cr.left - fr.left - fr.width / 2 + cr.width / 2;
+  }
+}
+
+// hold-to-compare
+function setHold(on) {
+  if (state.holding === on) return;
+  state.holding = on;
+  $('#holdBtn').classList.toggle('active', on);
+  showViz();
+}
+const holdBtn = $('#holdBtn');
+holdBtn.addEventListener('pointerdown', e => { e.preventDefault(); holdBtn.setPointerCapture(e.pointerId); setHold(true); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) holdBtn.addEventListener(ev, () => setHold(false));
+holdBtn.addEventListener('keydown', e => { if (e.key === 'Enter') setHold(true); });
+holdBtn.addEventListener('keyup', e => { if (e.key === 'Enter') setHold(false); });
+holdBtn.addEventListener('contextmenu', e => e.preventDefault());
+
+// squint + loupe + download
+$('#squintBtn').addEventListener('click', () => { state.squint = !state.squint; $('#squintBtn').setAttribute('aria-pressed', String(state.squint)); $('#vizStage').classList.toggle('squint', state.squint); });
+const loupe = $('#loupe'), lctx = loupe.getContext('2d');
+let lastLoupe = null;
+$('#loupeBtn').addEventListener('click', () => { state.loupe = !state.loupe; $('#loupeBtn').setAttribute('aria-pressed', String(state.loupe)); loupe.hidden = true; $('#vizStage').style.touchAction = state.loupe ? 'none' : ''; });
+function drawLoupe(e) {
+  const stage = $('#vizStage').getBoundingClientRect(), r = vizCanvas.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { loupe.hidden = true; return; }
+  const s = r.width / W, zoom = 3, half = 110 / zoom / s;            // loupe is 220 CSS px wide
+  const x = (e.clientX - r.left) / s, y = (e.clientY - r.top) / s;
+  lctx.fillStyle = '#777'; lctx.fillRect(0, 0, loupe.width, loupe.height);
+  lctx.imageSmoothingQuality = 'high';
+  lctx.drawImage(vizCanvas, x - half, y - half, half * 2, half * 2, 0, 0, loupe.width, loupe.height);
+  loupe.style.left = `${e.clientX - stage.left - 110}px`; loupe.style.top = `${e.clientY - stage.top - 110}px`;
+  loupe.hidden = false;
+}
+$('#vizStage').addEventListener('pointermove', e => { if (!state.loupe) return; lastLoupe = { clientX: e.clientX, clientY: e.clientY }; drawLoupe(lastLoupe); });
+$('#vizStage').addEventListener('pointerleave', () => { loupe.hidden = true; });
+$('#dlBtn').addEventListener('click', () => {
+  const c = byId(state.selected);
+  vizCanvas.toBlob(b => { const a = el('a', { href: URL.createObjectURL(b), download: `1206-birch-${state.holding || c.isOrig ? 'original' : c.id}-${state.light}.jpg` }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }, 'image/jpeg', 0.92);
+});
+$('#prevBtn').addEventListener('click', () => step(-1));
+$('#nextBtn').addEventListener('click', () => step(1));
+$('#dStar').addEventListener('click', () => toggleStar(state.selected));
+let noteTimer;
+$('#dNotes').addEventListener('input', e => { clearTimeout(noteTimer); const id = state.selected, v = e.target.value; noteTimer = setTimeout(() => { if (v.trim()) state.notes[id] = v; else delete state.notes[id]; persist(); }, 250); });
+$('#dRemove').addEventListener('click', () => {
+  const id = state.selected;
+  state.custom = state.custom.filter(c => c.id !== id); state.stars.delete(id); delete state.notes[id];
+  rebuildColors(); persist(); buildFan(); buildCompareSelects(); select('sw7036');
+});
+
+// add custom colour
+function openAdd() { $('#addForm').classList.add('open'); $('#addName').focus(); }
+$('#addCancel').addEventListener('click', () => { $('#addForm').classList.remove('open'); $('#addErr').textContent = ''; });
+$('#addColor').addEventListener('input', e => { $('#addHex').value = e.target.value.toUpperCase(); });
+$('#addHex').addEventListener('input', e => { const v = e.target.value.trim(); if (/^#?[0-9a-f]{6}$/i.test(v)) $('#addColor').value = ('#' + v.replace('#', '')).toLowerCase(); });
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#addName').value.trim().slice(0, 40);
+  let hex = ($('#addHex').value.trim() || $('#addColor').value).replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(hex)) { $('#addErr').textContent = 'Enter a 6-digit hex like #D1CBC1.'; return; }
+  hex = '#' + hex.toUpperCase();
+  if (!name) { $('#addErr').textContent = 'Give it a name.'; return; }
+  const id = 'c' + Date.now().toString(36);
+  state.custom.push({ id, name, code: $('#addCode').value.trim().slice(0, 16) || 'Custom', hex, lrv: null, undertone: '—', notes: 'Your own color: no resale verdict.' });
+  rebuildColors(); persist(); buildFan(); buildCompareSelects();
+  $('#addForm').reset(); $('#addForm').classList.remove('open'); $('#addErr').textContent = '';
+  select(id);
+  toast(`${name} added`);
+});
+
+/* =====================================================================
+   COMPARE (split slider)
+   ===================================================================== */
+const cmpA = $('#cmpCanvasA'), cmpB = $('#cmpCanvasB');
+cmpA.width = cmpB.width = W; cmpA.height = cmpB.height = H;
+function buildCompareSelects() {
+  for (const sel of [$('#cmpA'), $('#cmpB')]) {
+    sel.textContent = '';
+    for (const tier of TIERS) {
+      const items = COLORS.filter(c => c.tier === tier.id); if (!items.length) continue;
+      const g = el('optgroup', { label: tier.label });
+      for (const c of items) g.append(el('option', { value: c.id, text: c.isOrig ? 'Original (as photographed)' : `${c.name} · ${c.code}` }));
+      sel.append(g);
+    }
+  }
+  $('#cmpA').value = byId(state.cmp.a).id; $('#cmpB').value = byId(state.cmp.b).id;
+  const P = $('#cmpPresets'); P.textContent = '';
+  const presets = [
+    ['Original vs selected', 'original', () => state.selected === 'original' ? 'sw7036' : state.selected],
+    ['Top picks head-to-head', 'sw7036', 'sw9109'],
+    ['Sand twins', 'sw9110', 'sw7527'],
+    ['Lightest vs darkest', 'sw9109', 'sw6107'],
+  ];
+  for (const [label, a, b] of presets) P.append(el('button', { class: 'btn', type: 'button', onclick: () => { state.cmp.a = a; state.cmp.b = typeof b === 'function' ? b() : b; showCompare(); writeHash(); } }, label));
+}
+let cmpToken = 0;
+async function showCompare() {
+  const A = byId(state.cmp.a), B = byId(state.cmp.b);
+  $('#cmpA').value = A.id; $('#cmpB').value = B.id;
+  $('#cmpDotA').style.background = A.swatch; $('#cmpDotB').style.background = B.swatch;
+  $('#cmpLabelA').textContent = A.isOrig ? 'Original' : A.name;
+  $('#cmpLabelB').textContent = B.isOrig ? 'Original' : B.name;
+  $('#cmpLight').textContent = LIGHTS[state.light].long;
+  setSplit(state.cmp.pos);
+  const token = ++cmpToken;
+  const [ca, cb] = await Promise.all([Engine.render(specFor(A)), Engine.render(specFor(B))]);
+  if (token !== cmpToken) return;
+  draw(cmpA, ca); draw(cmpB, cb);
+  const card = (c, side) => {
+    const box = $(side); box.textContent = '';
+    box.append(el('div', { class: 'sw', style: `background:${c.swatch}` }),
+      el('div', {}, el('h3', { text: c.isOrig ? 'Original exterior' : c.name }),
+        el('p', { text: c.isOrig ? 'Olive-gold stucco, cream trim (estimated)' : `${c.code} · LRV ${fmt(c.lrvCalc, 0)} · b* ${fmt(c.warmth, 1)}` }),
+        el('p', {}, el('span', { class: 'tier', 'data-tier': c.tier, text: `${tierOf(c.tier).icon} ${c.tier === 'Baseline' ? 'Current' : c.tier}` }))));
+  };
+  card(A, '#cmpCardA'); card(B, '#cmpCardB');
+  const d = dE00(A.lab, B.lab), box = $('#cmpDE'); box.textContent = '';
+  box.append(el('div', { class: 'eyebrow', text: 'Color difference' }), el('div', { class: 'big num', text: `ΔE₀₀ ${fmt(d, 1)}` }), el('p', { text: deVerdict(d) }),
+    el('p', { class: 'muted', style: 'margin-top:4px', text: `LRV gap ${fmt(Math.abs(A.lrvCalc - B.lrvCalc), 1)} · warmth gap ${fmt(Math.abs(A.warmth - B.warmth), 1)}` }));
+}
+function setSplit(p) {
+  state.cmp.pos = clamp(p, 0, 100);
+  cmpA.style.clipPath = `inset(0 ${100 - state.cmp.pos}% 0 0)`;
+  const h = $('#splitHandle'); h.style.left = `${state.cmp.pos}%`; h.setAttribute('aria-valuenow', String(Math.round(state.cmp.pos)));
+  $('#cmpLabelA').style.opacity = state.cmp.pos < 12 ? 0 : 1; $('#cmpLabelB').style.opacity = state.cmp.pos > 88 ? 0 : 1;
+}
+(() => {
+  const split = $('#split'); let drag = false;
+  const at = e => { const r = split.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width * 100); };
+  split.addEventListener('pointerdown', e => { drag = true; split.setPointerCapture(e.pointerId); at(e); });
+  split.addEventListener('pointermove', e => { if (drag) at(e); });
+  for (const ev of ['pointerup', 'pointercancel']) split.addEventListener(ev, () => { drag = false; });
+  $('#splitHandle').addEventListener('keydown', e => {
+    const s = e.shiftKey ? 10 : 2;
+    if (e.key === 'ArrowLeft') { setSplit(state.cmp.pos - s); e.preventDefault(); e.stopPropagation(); }
+    if (e.key === 'ArrowRight') { setSplit(state.cmp.pos + s); e.preventDefault(); e.stopPropagation(); }
+    if (e.key === 'Home') setSplit(0); if (e.key === 'End') setSplit(100);
+  });
+})();
+$('#cmpA').addEventListener('change', e => { state.cmp.a = e.target.value; showCompare(); writeHash(); });
+$('#cmpB').addEventListener('change', e => { state.cmp.b = e.target.value; showCompare(); writeHash(); });
+$('#cmpSwap').addEventListener('click', () => { [state.cmp.a, state.cmp.b] = [state.cmp.b, state.cmp.a]; showCompare(); writeHash(); });
+
+/* =====================================================================
+   SHORTLIST grid
+   ===================================================================== */
+const FILTERS = [['all', 'All'], ['Top Pick', '★ Top picks'], ['Good Alternative', '◆ Good alternatives'], ['Caution', '▲ Caution'], ['starred', 'Starred']];
+function buildFilters() {
+  const seg = $('#filterSeg'); seg.textContent = '';
+  for (const [id, label] of FILTERS) seg.append(el('button', { 'aria-pressed': String(state.filter === id), 'data-f': id, onclick: () => { state.filter = id; buildFilters(); showGrid(); } },
+    id === 'starred' ? `☆ Starred (${state.stars.size})` : label));
+}
+let gridToken = 0;
+async function showGrid() {
+  buildFilters();
+  const g = $('#grid'); g.textContent = '';
+  const items = COLORS.filter(c => state.filter === 'all' ? true : state.filter === 'starred' ? state.stars.has(c.id) : c.tier === state.filter);
+  if (!items.length) { g.append(el('div', { class: 'card empty', text: state.filter === 'starred' ? 'No starred colors yet. Use ☆ Star on any color to build your shortlist.' : 'Nothing here.' })); return; }
+  const token = ++gridToken;
+  const jobs = [];
+  for (const c of items) {
+    const cv = el('canvas', { width: W, height: H, 'aria-label': `${c.name} render` });
+    const star = el('button', { class: 'star', 'aria-pressed': String(state.stars.has(c.id)), onclick: () => toggleStar(c.id) }, el('span', { class: 'glyph', text: state.stars.has(c.id) ? '★' : '☆' }), el('span', { text: state.stars.has(c.id) ? 'Starred' : 'Star' }));
+    const card = el('article', { class: 'card gcard' },
+      el('div', { class: 'ph', onclick: () => select(c.id, { view: 'visualize' }), title: 'Open in Visualize' }, cv),
+      el('div', { class: 'body' },
+        el('div', { class: 'row' }, el('span', { class: 'sw', style: `background:${c.swatch}` }), el('div', { style: 'flex:1;min-width:0' }, el('h3', { text: c.isOrig ? 'Original exterior' : c.name }), el('div', { class: 'code', text: c.isOrig ? 'as photographed' : `${c.code} · ${c.swatch}` })), el('span', { class: 'tier', 'data-tier': c.tier, text: `${tierOf(c.tier).icon} ${c.tier === 'Baseline' ? 'Current' : c.tier}` })),
+        el('div', { class: 'facts num', text: c.isOrig ? 'Estimated LRV ≈ 33 · b* ≈ 30 (olive-gold)' : `LRV ${fmt(c.lrvCalc, 0)} · warmth b* ${fmt(c.warmth, 1)} · trim contrast ${fmt(c.trimContrast, 0)}` }),
+        el('div', { class: 'actions' }, c.isOrig ? null : star,
+          el('button', { class: 'btn', onclick: () => select(c.id, { view: 'visualize' }) }, 'View'),
+          c.isOrig ? null : el('button', { class: 'btn', onclick: () => { state.cmp.a = 'original'; state.cmp.b = c.id; setView('compare'); } }, 'Compare to original'))));
+    g.append(card);
+    jobs.push([cv, c]);
+  }
+  for (const [cv, c] of jobs) {
+    const src = await Engine.render(specFor(c));
+    if (token !== gridToken) return;
+    cv.getContext('2d').drawImage(src, 0, 0);
+    await nextFrame();
+  }
+}
+
+/* =====================================================================
+   ANALYZE: scatter, ΔE matrix, spec table
+   ===================================================================== */
+const ZONE = { x0: 6, x1: 12, y0: 55, y1: 70 };
+let selectedMarkers = [];
+function showAnalyze() { buildScatter(); buildMatrix(); buildTable(); }
+function buildScatter() {
+  const host = $('#scatter'); host.textContent = '';
+  const pts = COLORS.filter(c => !c.isOrig);
+  const trimLab = linToLab(hexToLin(TRIM.hex));
+  const ref = [{ id: '_trim', name: 'Trim · Pure White', swatch: TRIM.hex, lab: trimLab, warmth: trimLab[2], lrvCalc: TRIM_LRV, ref: true }];
+  const all = [...pts, ...ref];
+  const xs = all.map(p => p.warmth), ys = all.map(p => p.lrvCalc);
+  const xmin = Math.floor(Math.min(2, ...xs) / 2) * 2, xmax = Math.ceil(Math.max(18, ...xs) / 2) * 2;
+  const ymin = Math.floor(Math.min(40, ...ys) / 10) * 10, ymax = Math.ceil(Math.max(90, ...ys) / 10) * 10;
+  const Wd = 640, Hd = 430, m = { l: 48, r: 18, t: 16, b: 46 };
+  const X = v => m.l + (v - xmin) / (xmax - xmin) * (Wd - m.l - m.r);
+  const Y = v => Hd - m.b - (v - ymin) / (ymax - ymin) * (Hd - m.t - m.b);
+  const svg = sv('svg', { viewBox: `0 0 ${Wd} ${Hd}`, role: 'img', 'aria-label': 'Scatter plot of LRV versus warmth (b*) for each paint color' });
+  for (let v = ymin; v <= ymax; v += 10) { svg.append(sv('line', { class: 'grid-line', x1: m.l, x2: Wd - m.r, y1: Y(v), y2: Y(v) })); const t = sv('text', { class: 'axis-text', x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end' }); t.textContent = v; svg.append(t); }
+  for (let v = xmin; v <= xmax; v += 2) { svg.append(sv('line', { class: 'grid-line', y1: m.t, y2: Hd - m.b, x1: X(v), x2: X(v) })); const t = sv('text', { class: 'axis-text', x: X(v), y: Hd - m.b + 16, 'text-anchor': 'middle' }); t.textContent = v; svg.append(t); }
+  const xt = sv('text', { class: 'axis-title', x: (m.l + Wd - m.r) / 2, y: Hd - 8, 'text-anchor': 'middle' }); xt.textContent = 'Warmth index · CIELAB b*  (cooler ← → more yellow/orange)'; svg.append(xt);
+  const yt = sv('text', { class: 'axis-title', x: 14, y: (m.t + Hd - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 14 ${(m.t + Hd - m.b) / 2})` }); yt.textContent = 'LRV (light reflectance)'; svg.append(yt);
+  svg.append(sv('rect', { class: 'zone', x: X(ZONE.x0), y: Y(ZONE.y1), width: X(ZONE.x1) - X(ZONE.x0), height: Y(ZONE.y0) - Y(ZONE.y1), rx: 8 }));
+  const zl = sv('text', { class: 'zone-label', x: X(ZONE.x0) + 8, y: Y(ZONE.y1) + 16 }); zl.textContent = 'Resale sweet spot'; svg.append(zl);
+  // merge near-coincident points into one label
+  const placed = [];
+  const groups = [];
+  for (const p of all) { const g = groups.find(g => Math.hypot(X(g[0].warmth) - X(p.warmth), Y(g[0].lrvCalc) - Y(p.lrvCalc)) < 9); if (g) g.push(p); else groups.push([p]); }
+  const labelBoxes = [];
+  const overlaps = (b) => labelBoxes.some(o => !(b.x1 < o.x0 || b.x0 > o.x1 || b.y1 < o.y0 || b.y0 > o.y1));
+  for (const g of groups) {
+    const p = g[0], cx = X(p.warmth), cy = Y(p.lrvCalc);
+    const text = g.length > 1 ? g.map(q => q.name).join(' ≈ ') : p.name;
+    const sub = g.length > 1 ? `ΔE₀₀ ${fmt(dE00(g[0].lab, g[1].lab), 1)}: same color on screen` : null;
+    const wEst = text.length * 6.6 + 6;
+    const cands = [[12, 4, 'start'], [-12, 4, 'end'], [12, -12, 'start'], [-12, -12, 'end'], [12, 20, 'start'], [-12, 20, 'end'], [0, -16, 'middle'], [0, 26, 'middle']];
+    let pick = cands[0];
+    for (const cnd of cands) {
+      const x0 = cnd[2] === 'start' ? cx + cnd[0] : cnd[2] === 'end' ? cx + cnd[0] - wEst : cx - wEst / 2;
+      const box = { x0, x1: x0 + wEst, y0: cy + cnd[1] - 12, y1: cy + cnd[1] + (sub ? 16 : 4) };
+      if (box.x0 < m.l || box.x1 > Wd - m.r + 10) continue;
+      if (!overlaps(box)) { pick = cnd; labelBoxes.push(box); break; }
+    }
+    const t = sv('text', { class: 'lbl', x: cx + pick[0], y: cy + pick[1], 'text-anchor': pick[2] }); t.textContent = text; svg.append(t);
+    if (sub) { const s = sv('text', { class: 'lbl sub', x: cx + pick[0], y: cy + pick[1] + 14, 'text-anchor': pick[2] }); s.textContent = sub; svg.append(s); }
+    placed.push(p);
+  }
+  // marks on top
+  const tip = el('div', { class: 'tip', hidden: true });
+  selectedMarkers = [];
+  for (const p of all) {
+    const cx = X(p.warmth), cy = Y(p.lrvCalc);
+    const gEl = sv('g', { class: `pt${p.ref ? ' ref' : ''}`, tabindex: p.ref ? '-1' : '0', role: p.ref ? 'img' : 'button', 'aria-label': `${p.name}: LRV ${fmt(p.lrvCalc, 0)}, b* ${fmt(p.warmth, 1)}` });
+    gEl.append(sv('circle', { cx, cy, r: 14, fill: 'transparent' }), sv('circle', { class: 'ring', cx, cy, r: 9 }), sv('circle', { cx, cy, r: 8, fill: p.swatch }), sv('circle', { class: 'edge', cx, cy, r: 8 }));
+    const show = () => {
+      tip.textContent = '';
+      tip.append(el('b', { text: `LRV ${fmt(p.lrvCalc, 0)} · b* ${fmt(p.warmth, 1)}` }), el('br'), el('span', { text: p.name }), el('br'),
+        el('span', { class: 'k', text: p.ref ? 'Reference: trim color' : `${p.code} · ${p.swatch} · ${p.tier}` }));
+      const hr = host.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      tip.style.left = `${sr.left - hr.left + cx / Wd * sr.width}px`; tip.style.top = `${sr.top - hr.top + cy / Hd * sr.height}px`; tip.hidden = false;
+    };
+    gEl.addEventListener('pointerenter', show); gEl.addEventListener('focus', show);
+    gEl.addEventListener('pointerleave', () => { tip.hidden = true; }); gEl.addEventListener('blur', () => { tip.hidden = true; });
+    if (!p.ref) {
+      gEl.addEventListener('click', () => select(p.id, { view: 'visualize' }));
+      gEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id, { view: 'visualize' }); } });
+      selectedMarkers.push([p.id, gEl]);
+    }
+    svg.append(gEl);
+  }
+  host.append(svg, tip);
+  markSelected();
+  const cur = makeColor({ id: 'original', name: 'Current', hex: null });
+  $('#scatterFoot').textContent = `Sweet spot = LRV ${ZONE.y0}–${ZONE.y1} (fresh and larger-looking, still holds contrast with white trim) × b* ${ZONE.x0}–${ZONE.x1} (warm-neutral: below ~6 reads gray, above ~12 the yellow/peach undertone takes over). Your current olive-gold sits far off this chart at LRV ≈ ${fmt(cur.lrvCalc, 0)}, b* ≈ ${fmt(cur.warmth, 0)}.`;
+}
+function markSelected() { for (const [id, g] of selectedMarkers) g.classList.toggle('sel', id === state.selected); for (const tr of $$('#specTable tbody tr')) tr.classList.toggle('sel', tr.dataset.id === state.selected); }
+function buildMatrix() {
+  const cands = COLORS.filter(c => !c.isOrig);
+  const t = el('table', { class: 'matrix' });
+  const head = el('tr', {}, el('th'));
+  for (const c of cands) head.append(el('th', { class: 'vh', text: c.name }));
+  t.append(el('thead', {}, head));
+  const tb = el('tbody');
+  const shade = d => d < 1 ? ['var(--ink)', 'var(--bg)'] : d < 2 ? ['color-mix(in srgb, var(--ink) 55%, var(--surface))', 'var(--bg)'] : d < 3.5 ? ['color-mix(in srgb, var(--ink) 22%, var(--surface))', 'var(--ink)'] : ['color-mix(in srgb, var(--ink) 6%, var(--surface))', 'var(--ink-3)'];
+  for (const a of cands) {
+    const tr = el('tr', {}, el('th', { class: 'rh', text: a.name }));
+    for (const b of cands) {
+      if (a.id === b.id) { tr.append(el('td', { style: 'background:var(--sunk)', text: '' })); continue; }
+      const d = dE00(a.lab, b.lab), [bg, fg] = shade(d);
+      tr.append(el('td', { style: `background:${bg};color:${fg}`, title: `${a.name} vs ${b.name}: ΔE₀₀ ${fmt(d, 2)}. ${deVerdict(d)}`, text: fmt(d, 1) }));
+    }
+    tb.append(tr);
+  }
+  t.append(tb);
+  $('#matrix').textContent = ''; $('#matrix').append(t);
+  const lg = $('#matrixLegend'); lg.textContent = '';
+  for (const [label, d] of [['< 1 indistinguishable', 0.5], ['1–2 near twins', 1.5], ['2–3.5 subtle', 3], ['> 3.5 clearly different', 5]]) {
+    const [bg] = shade(d); lg.append(el('span', {}, el('i', { style: `background:${bg}` }), label));
+  }
+}
+const COLS = [
+  { k: 'star', h: '★', v: c => state.stars.has(c.id) ? 1 : 0, r: c => state.stars.has(c.id) ? '★' : '' },
+  { k: 'name', h: 'Color', v: c => c.name, r: c => el('span', { class: 'cname' }, el('span', { class: 'sw', style: `background:${c.swatch}` }), c.isOrig ? 'Original (est.)' : c.name) },
+  { k: 'code', h: 'Code', v: c => c.code, r: c => c.code, cls: 'nw' },
+  { k: 'hex', h: 'Hex', v: c => c.swatch, r: c => c.isOrig ? `≈${c.swatch}` : c.swatch },
+  { k: 'lrv', h: 'LRV', num: true, v: c => c.lrvCalc, r: c => fmt(c.lrvCalc, 0) },
+  { k: 'warm', h: 'Warmth b*', num: true, v: c => c.warmth, r: c => fmt(c.warmth, 1) },
+  { k: 'rb', h: 'R − B', num: true, v: c => c.rb, r: c => String(c.rb) },
+  { k: 'con', h: 'Trim contrast', num: true, v: c => c.trimContrast, r: c => fmt(c.trimContrast, 0) },
+  { k: 'twin', h: 'Closest (ΔE₀₀)', num: true, v: c => c.twin ? c.twin.d : 99, r: c => c.twin ? `${fmt(c.twin.d, 1)} · ${c.twin.c.name}` : '—', cls: 'nw' },
+  { k: 'under', h: 'Undertone', v: c => c.undertone || '', r: c => c.undertone || '—', cls: 'under' },
+  { k: 'tier', h: 'Resale tier', v: c => TIERS.findIndex(t => t.id === c.tier), r: c => el('span', { class: 'tier', 'data-tier': c.tier, text: `${tierOf(c.tier).icon} ${c.tier === 'Baseline' ? 'Current' : c.tier}` }) },
+  { k: 'notes', h: 'Verdict', v: c => c.notes || '', r: c => c.notes || '', cls: 'wrapcell' },
+];
+const sort = { k: 'tier', dir: 1 };
+function buildTable() {
+  const t = $('#specTable'); t.textContent = '';
+  const hr = el('tr');
+  for (const col of COLS) {
+    const th = el('th', { class: col.num ? 'r' : null, scope: 'col', 'aria-sort': sort.k === col.k ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none' },
+      el('button', { type: 'button', onclick: () => { if (sort.k === col.k) sort.dir *= -1; else { sort.k = col.k; sort.dir = col.num ? -1 : 1; } buildTable(); } }, col.h));
+    hr.append(th);
+  }
+  t.append(el('thead', {}, hr));
+  const col = COLS.find(c => c.k === sort.k);
+  const rows = COLORS.slice().sort((a, b) => { const va = col.v(a), vb = col.v(b); return (va < vb ? -1 : va > vb ? 1 : 0) * sort.dir || TIERS.findIndex(x => x.id === a.tier) - TIERS.findIndex(x => x.id === b.tier); });
+  const tb = el('tbody');
+  for (const c of rows) {
+    const tr = el('tr', { 'data-id': c.id, tabindex: '0', onclick: () => select(c.id, { view: 'visualize' }), onkeydown: e => { if (e.key === 'Enter') select(c.id, { view: 'visualize' }); } });
+    for (const cl of COLS) { const v = cl.r(c); tr.append(el('td', { class: [cl.num ? 'r num' : '', cl.cls || ''].join(' ').trim() || null }, v)); }
+    tb.append(tr);
+  }
+  t.append(tb);
+  markSelected();
+}
+
+/* =====================================================================
+   BLIND TEST: binary-insertion ranking from pairwise picks
+   ===================================================================== */
+const dec = { active: false, pool: [], sorted: [], cur: null, lo: 0, hi: 0, mid: 0, n: 0, asked: 0, flip: false };
+function showDecide() {
+  const has = state.decide && state.decide.ranking && state.decide.ranking.length;
+  if (!dec.active) { $('#decStage').hidden = true; $('#decResult').hidden = !has; if (has) renderRanking(state.decide.ranking); }
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+$('#decStart').addEventListener('click', startDecide);
+$('#decRestart').addEventListener('click', startDecide);
+function startDecide() {
+  const set = $('#decSet').value;
+  let ids = COLORS.filter(c => !c.isOrig && c.tier !== 'Custom').map(c => c.id);
+  if (set === 'starred') ids = [...state.stars].filter(id => COLORS.some(c => c.id === id));
+  if (set === 'all+custom') ids = COLORS.filter(c => !c.isOrig).map(c => c.id);
+  if (ids.length < 2) { toast('Star at least two colors first'); return; }
+  Object.assign(dec, { active: true, pool: shuffle(ids.slice()), sorted: [], cur: null, n: ids.length, asked: 0 });
+  dec.est = 0; for (let i = 1; i < ids.length; i++) dec.est += Math.ceil(Math.log2(i + 1));
+  $('#decResult').hidden = true; $('#decStage').hidden = false;
+  nextInsert();
+}
+function nextInsert() {
+  if (dec.cur == null) {
+    if (!dec.pool.length) return finishDecide();
+    dec.cur = dec.pool.shift();
+    if (!dec.sorted.length) { dec.sorted.push(dec.cur); dec.cur = null; return nextInsert(); }
+    dec.lo = 0; dec.hi = dec.sorted.length;
+  }
+  dec.mid = (dec.lo + dec.hi) >> 1;
+  dec.flip = Math.random() < 0.5;
+  showPair();
+}
+async function showPair() {
+  const left = dec.flip ? dec.sorted[dec.mid] : dec.cur, right = dec.flip ? dec.cur : dec.sorted[dec.mid];
+  $('#decProg').style.width = `${Math.min(100, dec.asked / Math.max(1, dec.est) * 100)}%`;
+  $('#decCount').textContent = `Pick ${dec.asked + 1} of about ${dec.est} · ${LIGHTS[state.light].long}`;
+  const [a, b] = await Promise.all([Engine.render(specFor(byId(left))), Engine.render(specFor(byId(right)))]);
+  draw($('#decCanvasA'), a); draw($('#decCanvasB'), b);
+}
+function answer(side) {
+  if (!dec.active || dec.cur == null) return;
+  const curIsLeft = !dec.flip;
+  const preferCur = (side === 'A') === curIsLeft;
+  dec.asked++;
+  if (preferCur) dec.hi = dec.mid; else dec.lo = dec.mid + 1;
+  if (dec.lo < dec.hi) { dec.mid = (dec.lo + dec.hi) >> 1; dec.flip = Math.random() < 0.5; showPair(); return; }
+  dec.sorted.splice(dec.lo, 0, dec.cur); dec.cur = null; nextInsert();
+}
+$('#decA').addEventListener('click', () => answer('A'));
+$('#decB').addEventListener('click', () => answer('B'));
+function finishDecide() {
+  dec.active = false;
+  state.decide = { ranking: dec.sorted.slice(), when: new Date().toISOString(), light: state.light };
+  persist();
+  $('#decStage').hidden = true; $('#decResult').hidden = false;
+  renderRanking(state.decide.ranking);
+}
+function renderRanking(ids) {
+  const ol = $('#decRanking'); ol.textContent = '';
+  ids.filter(id => COLORS.some(c => c.id === id)).forEach((id, i) => {
+    const c = byId(id);
+    ol.append(el('li', { class: 'card' }, el('span', { class: 'pos', text: String(i + 1) }), el('span', { class: 'sw', style: `background:${c.swatch}` }),
+      el('span', { class: 'grow' }, el('span', { class: 'nm', text: c.name }), el('span', { class: 'muted', text: `  ${c.code} · LRV ${fmt(c.lrvCalc, 0)}` })),
+      el('span', { class: 'tier', 'data-tier': c.tier, text: `${tierOf(c.tier).icon} ${c.tier}` }),
+      el('button', { class: 'btn', onclick: () => select(id, { view: 'visualize' }) }, 'View')));
+  });
+}
+$('#decStarTop').addEventListener('click', () => { for (const id of (state.decide?.ranking || []).slice(0, 3)) state.stars.add(id); persist(); updateFan(); updateDetail(); toast('Top 3 starred'); });
+
+/* =====================================================================
+   PRINT REPORT
+   ===================================================================== */
+$('#printBtn').addEventListener('click', async () => {
+  const btn = $('#printBtn'); btn.disabled = true;
+  try {
+    let items = COLORS.filter(c => state.stars.has(c.id));
+    const fallback = !items.length;
+    if (fallback) items = COLORS.filter(c => !c.isOrig && c.tier !== 'Custom');
+    const toUrl = async c => (await Engine.render(specFor(c))).toDataURL('image/jpeg', 0.86);
+    const R = $('#report'); R.textContent = '';
+    const date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    R.append(el('div', { class: 'rp-head' }, el('div', {}, el('h1', { text: '1206 Birch · Exterior color shortlist' }),
+      el('p', { text: `${fallback ? 'All seven candidates (nothing starred yet)' : `${items.length} starred color${items.length > 1 ? 's' : ''}`} · body colors with ${trimLabel()} · ${LIGHTS[state.light].long}` })),
+      el('p', { text: date })));
+    const orig = byId('original');
+    R.append(el('div', { class: 'rp-orig' }, el('img', { src: await toUrl(orig), alt: 'Original' }),
+      el('div', {}, el('p', {}, el('b', { text: 'Current: ' }), 'olive-gold stucco (estimated LRV ≈ 33) with cream trim.'),
+        el('p', { text: 'Renders keep the photo’s real light, shadow and stucco texture and swap only the paint, calibrated against the existing cream-white garage door. Colors were judged with a neutral gray surround.' }),
+        state.decide?.ranking?.length ? el('p', {}, el('b', { text: 'Blind-test ranking: ' }), state.decide.ranking.filter(id => COLORS.some(c => c.id === id)).map((id, i) => `${i + 1}. ${byId(id).name}`).join('  ')) : null)));
+    const grid = el('div', { class: 'rp-items' });
+    for (const c of items) {
+      const rank = state.decide?.ranking ? state.decide.ranking.indexOf(c.id) : -1;
+      const wall = rgbToHex(Engine.onWall(c.lin, state.light));
+      grid.append(el('div', { class: 'rp-item' }, el('img', { src: await toUrl(c), alt: c.name }),
+        el('h2', {}, state.stars.has(c.id) ? '★ ' : '', c.name, el('span', { style: 'font-weight:400;color:#555;font-size:10pt', text: ` ${c.code}` })),
+        el('div', { class: 'chips' }, el('span', { style: `background:${c.swatch}`, title: 'chip' }), el('span', { style: `background:${wall}`, title: 'on wall' })),
+        el('p', { text: `${c.swatch} · LRV ${fmt(c.lrvCalc, 0)} · warmth b* ${fmt(c.warmth, 1)} · trim contrast ${fmt(c.trimContrast, 0)}${c.twin ? ` · closest: ${c.twin.c.name} (ΔE ${fmt(c.twin.d, 1)})` : ''}` }),
+        el('p', {}, el('b', { text: `${c.tier}: ` }), c.notes || ''),
+        c.undertone ? el('p', { text: `Undertone: ${c.undertone}` }) : null,
+        rank >= 0 ? el('p', { text: `Blind-test rank: #${rank + 1}` }) : null,
+        state.notes[c.id] ? el('p', { class: 'note', text: `My notes: ${state.notes[c.id]}` }) : null));
+    }
+    R.append(grid, el('p', { class: 'rp-foot', text: 'Swatch pair = paint chip | how it reads on the wall in this light. Screens and printers shift color: confirm with large physical samples on the actual walls at several times of day. Generated by the 1206 Birch exterior color study.' }));
+    await Promise.all($$('#report img').map(img => img.decode().catch(() => {})));
+    window.print();
+  } finally { btn.disabled = false; }
+});
+
+/* =====================================================================
+   Method notes
+   ===================================================================== */
+function buildMethod() {
+  const b = $('#methodBody'); b.textContent = '';
+  const ps = [
+    ['Physically based paint swap. ', 'In linear light, every painted pixel is illumination × paint reflectance. Repainting changes only the reflectance, so each render keeps the photo’s real skylight, eave shadows, ambient occlusion and stucco grain and multiplies them by the new color. (In CIELAB terms that is proportional scaling of L*, a* and b*, not an additive shift, which would flatten shadows.)'],
+    ['Calibrated exposure. ', `The existing cream garage door is the white reference (assumed LRV 80). The camera’s white balance checks out against the clouds and the galvanized chimney cap, which read neutral. From that, the current stucco works out to about ${rgbToHex(linToRgb(RHO_OLD_S))} (LRV ≈ ${fmt(CAL.lrv_old_stucco * 100, 0)}), and a lit patch of wall gets about ${Math.round(CAL.exposure * 100)}% of full light. That is why walls read darker than the chip. See “On your wall”.`],
+    ['Masks. ', 'Stucco walls, chimney, window reveals and the body-colored downspout are separated from the roof, tree, lawn, pavers, fence, plants, hose, railing, glass, mailbox and address numbers. This uses hand-placed regions, a color classifier and color-line matting on every edge. Trim (fascia, gutters, bargeboards, gable siding, garage door, window sashes) is refreshed separately.'],
+    ['Lighting modes. ', 'Overcast is the real photo. Bright sun, tree shade and golden hour are simulated as global changes in light strength and color temperature, which is good for seeing undertones shift but adds no new cast shadows.'],
+    ['Limits. ', 'Screens differ: a laptop in warm night mode will skew everything. Paint sheen, stucco texture and large-area effects (colors look lighter and more saturated on a whole house than on a chip) can’t be fully captured. Use this to narrow to two or three, then test real samples.'],
+  ];
+  for (const [h, t] of ps) b.append(el('p', {}, el('b', { text: h }), t));
+}
+
+/* =====================================================================
+   Keyboard
+   ===================================================================== */
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (['input', 'textarea', 'select'].includes(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (state.view === 'visualize') {
+    if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+    else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) setHold(true); }
+  } else if (state.view === 'decide' && dec.active) {
+    if (e.key === 'ArrowLeft' || e.key === '1' || e.key.toLowerCase() === 'a') { answer('A'); e.preventDefault(); }
+    if (e.key === 'ArrowRight' || e.key === '2' || e.key.toLowerCase() === 'b') { answer('B'); e.preventDefault(); }
+  } else if (state.view === 'compare' && document.activeElement !== $('#splitHandle')) {
+    if (e.key === 'ArrowLeft') { setSplit(state.cmp.pos - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setSplit(state.cmp.pos + 5); e.preventDefault(); }
+  }
+});
+document.addEventListener('keyup', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (e.code === 'Space' && state.view === 'visualize' && !['input', 'textarea', 'select'].includes(tag)) { e.preventDefault(); setHold(false); }
+});
+window.addEventListener('blur', () => setHold(false));
+
+/* =====================================================================
+   Boot
+   ===================================================================== */
+for (const t of $$('.tab')) t.addEventListener('click', () => setView(t.dataset.view));
+$('#trimSel').addEventListener('change', e => setTrim(e.target.value));
+$('#trimCustom').addEventListener('input', e => { state.trimCustom = e.target.value.toUpperCase(); persist(); writeHash(); refresh(); });
+$('#shareBtn').addEventListener('click', async () => {
+  writeHash(); await new Promise(r => setTimeout(r, 160));
+  try { await navigator.clipboard.writeText(location.href); toast('Link to this view copied'); }
+  catch { prompt('Copy this link:', location.href); }
+});
+window.addEventListener('hashchange', () => { readHash(); rebuildColors(); setView(state.view); setLight(state.light); });
+
+readHash();
+rebuildColors();
+state.selected = byId(state.selected).id;
+buildLightSeg(); buildFan(); buildCompareSelects(); buildMethod();
+$('#trimSel').value = state.trim; $('#trimCustom').hidden = state.trim !== 'custom'; $('#trimCustom').value = state.trimCustom.toLowerCase();
+$('#lightNote').textContent = lightPlan(state.light).note;
+updateDetail();
+setView(state.view);
+Engine.init().then(() => { if (state.view === 'visualize') showViz(); }).catch(err => {
+  console.error(err);
+  $('#vizLoading').textContent = 'Could not decode the embedded images in this browser.';
+});
+})();
+</script>
+</body>
+</html>
